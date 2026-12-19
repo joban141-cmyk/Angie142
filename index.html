@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>後中醫入學考・讀書追蹤</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#37352f;--mu:#787774;--bd:#e9e9e7;--hv:#f7f7f5;--ac:#2383e2;--ok:#e8f5ec;--bad:#fdecec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191919;--fg:#e6e6e4;--mu:#9b9a97;--bd:#363632;--hv:#252525;--ac:#4aa3ff;--ok:#16301f;--bad:#3a1d1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#191919;--fg:#e6e6e4;--mu:#9b9a97;--bd:#363632;--hv:#252525;--ac:#4aa3ff;--ok:#16301f;--bad:#3a1d1d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:4px 0 14px}h2{font-size:17px;margin:22px 0 8px}
+.mu,small{color:var(--mu)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.card{border:1px solid var(--bd);border-radius:6px;padding:10px 12px}.card b{font-size:22px}.card small{display:block}
+.bars{margin:10px 0}.br{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}.br i{display:block;height:8px;border-radius:4px;background:var(--c)}.br .tr{flex:1;background:var(--hv);border-radius:4px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin:16px 0 10px;overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--mu);padding:8px 12px;cursor:pointer;font:inherit;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--fg);border-color:var(--fg);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--bd);background:none;color:var(--fg);border-radius:14px;padding:2px 11px;font:inherit;font-size:13px;cursor:pointer}.chip.on{background:var(--fg);color:var(--bg)}
+button,select,input,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:4px 8px}
+button{cursor:pointer}button:hover{background:var(--hv)}
+.pb{background:var(--ac);color:#fff;border-color:var(--ac)}.pb:hover{background:var(--ac);opacity:.9}
+.row{display:flex;align-items:center;gap:6px;padding:5px 4px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.row:hover{background:var(--hv)}.row.dn .ti{text-decoration:line-through;color:var(--mu)}
+.row input[type=checkbox]{width:18px;height:18px}
+.ti{flex:1;min-width:140px;border-color:transparent;background:transparent}.ti:focus{border-color:var(--bd)}
+.mn{width:58px}.x{border:0;background:none;color:var(--mu)}
+.tag{font-size:12px;padding:1px 8px;border-radius:4px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--fg);white-space:nowrap}
+.sp{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+.tm{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.q{font-size:17px;margin:10px 0}.box{border:1px solid var(--bd);border-radius:6px;padding:12px 14px;margin:8px 0}
+.fb{padding:8px 12px;border-radius:6px;margin:8px 0}.fb.ok{background:var(--ok)}.fb.bad{background:var(--bad)}
+.opt{display:block;width:100%;text-align:left;margin:4px 0}
+.due{color:#d44c47;font-weight:500}
+.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bd);margin-right:3px}.dots i.f{background:var(--ac)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+textarea.big{width:100%;height:240px;font:12px monospace}
+.sum{padding:8px 12px;background:var(--hv);border-radius:6px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}tr.cur td{background:var(--hv)}.ban{border-color:var(--ac);background:var(--hv)}
+</style></head>
+<body><div class="wrap">
+<h1>📚 後中醫入學考・讀書追蹤</h1>
+<div id="app"></div>
+<div id="md" hidden class="box"></div>
+</div>
+<script>
+const SUBJ=['英文','生物','有機化學','普通化學','國文'];
+const COL={英文:'#2f80ed',生物:'#27ae60',有機化學:'#9b51e0',普通化學:'#eb5757',國文:'#f2994a'};
+const INT=[1,2,4,7,15,30],CAUSES=['觀念不清','計算錯誤','粗心','單位換算','題意誤解','記憶不牢','時間不足'];
+const DAYS=['週一','週二','週三','週四','週五','週六','週日'];
+const TOP={普通化學:['限時計算練習','莫耳濃度與稀釋題','氣體與酸鹼計算'],英文:['生命科學短文閱讀','醫學單字複習'],生物:['章節整理與題目','細胞與代謝重點'],有機化學:['官能基與反應機構','命名與立體化學'],國文:['文言文與字詞','閱讀測驗與作文']};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ds=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const today=()=>ds(new Date()),curW=()=>ds(mon(new Date()));
+let S;try{S=JSON.parse(localStorage.getItem('tcm1'))}catch(e){}
+S=S||{};S.tasks||=[];S.errors||=[];S.reviews||=[];S.stats||={};S.sessions||=[];S.goal||={min:'',max:''};
+const save=()=>{try{localStorage.setItem('tcm1',JSON.stringify(S))}catch(e){}};
+const SD=(w,a)=>a.map(([d,sub,title,min],i)=>({id:'sd'+w+i,sub,title,min,day:String(d),week:w,done:false}));
+if(!S.seed1){S.seed1=1;S.tasks.push(...SD('2026-12-14',[[4,'普通化學','莫耳與單位換算',45],[4,'英文','生命科學短文閱讀 1 篇',30],[5,'英文','單字 15 分鐘',15],[5,'普通化學','限時計算 5 題',15],[6,'英文','短文閱讀 1 篇',15],[6,'普通化學','清複習提醒與錯題回看',15]]),...SD('2026-12-21',[[0,'普通化學','莫耳濃度與稀釋題',45],[0,'普通化學','限時計算練習',30],[0,'生物','第一輪：細胞與生物分子',45],[0,'英文','生命科學短文閱讀',30],[0,'國文','文言字詞與節氣常識',30],[4,'普通化學','氣體與化學計量',45],[4,'普通化學','錯題重做（計算）',30],[4,'生物','第一輪：酵素與代謝',45],[4,'英文','醫學單字與短文',30],[4,'有機化學','預習：官能基總覽',30],[1,'普通化學','計算 5 題（限時）',15],[1,'英文','單字 15 分鐘',15],[2,'普通化學','單位換算 5 題',15],[2,'生物','筆記複習',15],[3,'普通化學','計算 5 題（限時）',15],[3,'國文','字詞與成語',15],[5,'英文','短文閱讀 1 篇',15],[5,'普通化學','限時計算 5 題',15],[6,'普通化學','清複習提醒與錯題回看',15],[6,'生物','筆記複習',15]]));save()}
+let U={tab:'plan',f:'全部',wo:0,q:'',cf:'',sug:null};
+const viewW=()=>ds(addD(mon(new Date()),U.wo*7));
+const fl=a=>U.f==='全部'?a:a.filter(x=>x.sub===U.f);
+const tagH=s=>`<span class="tag" style="--c:${COL[s]}">${s}</span>`;
+const opts=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+
+function wkMin(w){const by=Array(7).fill(0),bs={};SUBJ.forEach(s=>bs[s]=0);
+ const add=(d,s,m)=>{const dt=new Date(d+'T00:00:00');if(ds(mon(dt))!==w)return;by[(dt.getDay()+6)%7]+=m;bs[s]=(bs[s]||0)+m};
+ S.tasks.forEach(t=>t.done&&add(t.doneAt,t.sub,t.min));S.sessions.forEach(x=>add(x.date,x.sub,x.min));
+ return{by,bs,total:by.reduce((a,b)=>a+b,0)}}
+
+function dash(){const w=curW(),m=wkMin(w),tk=S.tasks.filter(t=>t.week===w),dn=tk.filter(t=>t.done).length,due=S.reviews.filter(r=>r.due<=today()).length,g=S.goal;
+ const gt=(g.min||g.max)?`｜目標 ${g.min||'?'}–${g.max||'?'} 小時`:'';
+ const mx=Math.max(60,...Object.values(m.bs));
+ return `<div class="cards"><div class="card"><b>${(m.total/60).toFixed(1)}</b> 小時<small>本週已學${gt}</small></div>
+ <div class="card"><b>${dn}/${tk.length}</b><small>本週任務完成</small></div>
+ <div class="card"><b class="${due?'due':''}">${due}</b><small>待複習項目</small></div>
+ <div class="card"><b>${S.errors.length}</b><small>錯題總數</small></div></div>
+ <div class="bars">${SUBJ.map(s=>`<div class="br"><span style="width:64px">${s}</span><span class="tr"><i style="--c:${COL[s]};width:${m.bs[s]/mx*100}%"></i></span><span style="width:52px;text-align:right">${m.bs[s]} 分</span></div>`).join('')}</div>`}
+
+function render(){
+ const tabs=[['plan','本週計畫'],['today','今日練習'],['rev','複習提醒'],['weak','弱點分析'],['ref','備考藍圖']];
+ $('#app').innerHTML=dash()+sunBar()+`<div class="tabs">${tabs.map(t=>`<button class="${U.tab===t[0]?'on':''}" onclick="U.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>
+ <div class="chips">${['全部',...SUBJ].map(s=>`<button class="chip ${U.f===s?'on':''}" onclick="U.f='${s}';render()">${s}</button>`).join('')}</div>`+
+ ({plan:viewPlan,today:viewToday,rev:viewRev,weak:viewWeak,ref:viewRef})[U.tab]();
+ if(U.tab==='weak')drawErr();
+}
+
+/* ---------- 本週計畫 ---------- */
+function row(t){return `<div class="row ${t.done?'dn':''}"><input type="checkbox" ${t.done?'checked':''} onchange="tg('${t.id}')">${tagH(t.sub)}
+ <input class="ti" value="${esc(t.title)}" onchange="ut('${t.id}','title',this.value)">
+ <input class="mn" type="number" min="15" max="45" step="5" value="${t.min}" onchange="ut('${t.id}','min',this.value)">分
+ <select onchange="ut('${t.id}','day',this.value)"><option value="">未指定</option>${DAYS.map((d,i)=>`<option value="${i}" ${String(t.day)===String(i)?'selected':''}>${d}</option>`).join('')}</select>
+ <button class="x" onclick="dt('${t.id}')">✕</button></div>`}
+function viewPlan(){const w=viewW(),all=S.tasks.filter(t=>t.week===w),tk=fl(all),g=S.goal;
+ const pl=all.reduce((a,t)=>a+t.min,0),dn=all.filter(t=>t.done).reduce((a,t)=>a+t.min,0);
+ const grp=[...DAYS.map((d,i)=>[d+'・'+ds(addD(new Date(w+'T00:00:00'),i)).slice(5),String(i)]),['未指定日期','']];
+ return `<div class="sp"><div><button onclick="U.wo--;render()">◀</button> <b>${w} 起的一週</b> <button onclick="U.wo++;render()">▶</button> ${U.wo?`<button onclick="U.wo=0;render()">回本週</button>`:''}</div>
+ <small>已排 ${pl} 分・已完成 ${dn} 分</small></div>
+ ${nextPanel()}<div class="box">每週學習量目標（可自由調整，留空代表不設限）：
+ <input type="number" min="0" step="0.5" style="width:70px" value="${g.min}" placeholder="最少" onchange="S.goal.min=this.value;save();render()"> –
+ <input type="number" min="0" step="0.5" style="width:70px" value="${g.max}" placeholder="最多" onchange="S.goal.max=this.value;save();render()"> 小時</div>
+ <div class="box"><b>新增任務</b>　<select id="ns">${opts(SUBJ,'普通化學')}</select>
+ <input id="nt" placeholder="任務內容，例如：莫耳濃度 10 題" style="min-width:200px">
+ <input id="nm" type="number" min="15" max="45" step="5" value="30" class="mn">分
+ <select id="nd"><option value="">未指定</option>${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select>
+ <button class="pb" onclick="addT()">新增</button></div>
+ ${all.length?'':'<p class="mu">這週還沒有任務。可在上方新增，或到「弱點分析」產生下週建議。</p>'}
+ ${grp.map(([n,k])=>{const l=tk.filter(t=>String(t.day)===k);return l.length?`<h2>${n}</h2>`+l.map(row).join(''):''}).join('')}`}
+function addT(){const t=$('#nt').value.trim();if(!t)return;
+ S.tasks.push({id:uid(),sub:$('#ns').value,title:t,min:clamp($('#nm').value),day:$('#nd').value,week:viewW(),done:false});save();render()}
+const clamp=v=>Math.min(45,Math.max(15,Math.round(Number(v)||30)));
+function tg(id){const t=S.tasks.find(x=>x.id===id);t.done=!t.done;
+ if(t.done){t.doneAt=today();S.reviews.push({id:uid(),src:id,sub:t.sub,title:t.title,stage:0,due:ds(addD(new Date(),INT[0]))})}
+ else S.reviews=S.reviews.filter(r=>r.src!==id);save();render()}
+function ut(id,k,v){const t=S.tasks.find(x=>x.id===id);t[k]=k==='min'?clamp(v):v;save();render()}
+function dt(id){S.tasks=S.tasks.filter(t=>t.id!==id);S.reviews=S.reviews.filter(r=>r.src!==id);save();render()}
+
+/* ---------- 紀錄答題與錯題 ---------- */
+function logAns(sub,ok,desc,cause){const st=S.stats[sub]||={r:0,t:0};st.t++;if(ok)st.r++;let id=null;
+ if(!ok){id=uid();S.errors.push({id,date:today(),sub,q:desc,cause,note:''});
+  S.reviews.push({id:uid(),src:id,sub,title:'錯題：'+desc.slice(0,40),stage:0,due:ds(addD(new Date(),INT[0]))})}
+ save();return id}
+function uc(id,v){const e=S.errors.find(x=>x.id===id);if(e){e.cause=v;save()}}
+
+/* ---------- 今日練習 ---------- */
+function viewToday(){const w=curW(),di=String((new Date().getDay()+6)%7);
+ const tk=fl(S.tasks.filter(t=>t.week===w&&(String(t.day)===di||t.day==='')));
+ return `<h2>今天的任務（${DAYS[di]}）</h2>${tk.length?tk.map(row).join(''):'<p class="mu">今天沒有排定任務。</p>'}
+ <div class="grid2"><div><h2>🧪 普通化學計算題・限時練習</h2><div class="box" id="dr">${drillHTML()}</div></div>
+ <div><h2>📖 英文生命科學／醫學短文</h2><div class="box" id="rd">${readHTML()}</div></div></div>`}
+
+let D={st:'idle',dur:10,n:0,ok:0,fb:null},T=null;
+const rn=n=>Math.floor(Math.random()*n),pk=a=>a[rn(a.length)],r1=(x,d=2)=>+x.toFixed(d);
+const GEN=[
+()=>{const [nm,M]=pk([['NaCl',58.5],['NaOH',40],['CO₂',44],['H₂O',18]]),k=pk([0.25,0.5,1.5,2,3]),g=r1(M*k,1);return{q:`${g} g 的 ${nm}（分子量 ${M}）為多少 mol？`,a:k,u:'mol',sol:`n = ${g} ÷ ${M} = ${k} mol`}},
+()=>{const n=pk([0.2,0.5,0.75,1.2]),V=pk([0.25,0.5,2,1.5]);return{q:`${n} mol 溶質溶於水配成 ${V} L 溶液，莫耳濃度為多少 M？`,a:n/V,u:'M',sol:`M = n ÷ V = ${n} ÷ ${V} = ${r1(n/V)} M`}},
+()=>{const C=pk([2,6,12]),V1=pk([10,25,50]),V2=V1*pk([2,4,5,10]);return{q:`將 ${V1} mL 的 ${C} M 溶液稀釋至 ${V2} mL，濃度為多少 M？`,a:C*V1/V2,u:'M',sol:`C₁V₁ = C₂V₂ → C₂ = ${C}×${V1}÷${V2} = ${r1(C*V1/V2,3)} M`}},
+()=>{const c=pk([0.1,0.01,0.002,0.05]);return{q:`${c} M 的 HCl（強酸）水溶液，pH 為多少？（log 2 = 0.301）`,a:-Math.log10(c),u:'pH',sol:`pH = −log(${c}) = ${r1(-Math.log10(c))}`}},
+()=>{const n=pk([0.5,1,2]),T=pk([273,300,350]),V=pk([5,10,22.4]),a=n*0.0821*T/V;return{q:`${n} mol 理想氣體在 ${T} K、${V} L 容器中，壓力為多少 atm？（R = 0.0821）`,a,u:'atm',sol:`P = nRT ÷ V = ${n}×0.0821×${T}÷${V} = ${r1(a,3)} atm`}},
+()=>{const x=pk([4,8,12,20]);return{q:`2H₂ + O₂ → 2H₂O（H=1, O=16）。${x} g H₂ 最多可生成多少 g H₂O？`,a:9*x,u:'g',sol:`${x}÷2 = ${x/2} mol H₂ → ${x/2} mol H₂O × 18 = ${9*x} g`}}];
+function drillHTML(){
+ if(D.st==='idle')return `<p class="mu">練習速度與準確度；答錯會自動進入錯題紀錄與複習排程。</p>
+ <label>時間 <select id="dd">${[5,10,15,20].map(x=>`<option ${x==D.dur?'selected':''}>${x}</option>`).join('')}</select> 分鐘</label>
+ <button class="pb" onclick="dStart()">開始限時練習</button>${D.sum?`<p class="sum">${D.sum}</p>`:''}`;
+ const q=D.q;
+ return `<div class="sp"><b>第 ${D.n+(D.fb?0:1)} 題</b><span id="tm" class="tm"></span><button onclick="dEnd()">結束</button></div><p class="q">${q.q}</p>`+
+ (D.fb?`<div class="fb ${D.fb.ok?'ok':'bad'}">${D.fb.ok?'✓ 正確':'✗ 不正確'}　${esc(D.fb.sol)}${D.fb.ok?'':`<br>錯因：<select onchange="uc('${D.fb.eid}',this.value)">${opts(CAUSES,'計算錯誤')}</select>`}</div><button class="pb" onclick="dNext()">下一題</button>`
+ :`<input id="ai" type="number" step="any" placeholder="答案" onkeydown="if(event.key==='Enter')dAns()"> ${q.u} <button class="pb" onclick="dAns()">送出</button>`)}
+const drawD=()=>{const e=$('#dr');if(e){e.innerHTML=drillHTML();const a=$('#ai');if(a)a.focus()}};
+function dStart(){const dur=Number($('#dd').value);D={st:'run',dur,n:0,ok:0,fb:null,q:pk(GEN)(),t0:Date.now(),end:Date.now()+dur*60000};
+ clearInterval(T);T=setInterval(tick,500);drawD();tick()}
+function tick(){const e=$('#tm');if(D.st!=='run'){clearInterval(T);return}const r=Math.max(0,Math.round((D.end-Date.now())/1000));
+ if(e)e.textContent=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');if(r<=0)dEnd()}
+function dAns(){const v=parseFloat($('#ai').value);if(isNaN(v))return;const q=D.q,ok=Math.abs(v-q.a)<=Math.max(Math.abs(q.a)*0.02,0.01);
+ D.n++;if(ok)D.ok++;const eid=logAns('普通化學',ok,`${q.q} → 正解 ${r1(q.a,3)} ${q.u}（你答 ${v}）`,'計算錯誤');D.fb={ok,sol:q.sol,eid};drawD()}
+function dNext(){D.q=pk(GEN)();D.fb=null;drawD()}
+function dEnd(){clearInterval(T);const min=Math.min(D.dur,Math.max(1,Math.round((Date.now()-D.t0)/60000)));
+ S.sessions.push({date:today(),sub:'普通化學',min});const n=D.n,o=D.ok,d=D.dur;
+ D={st:'idle',dur:d,n:0,ok:0,fb:null,sum:`完成 ${n} 題，答對 ${o} 題${n?`（${Math.round(o/n*100)}%）`:''}，用時約 ${min} 分鐘`};save();render()}
+
+const PASS=[
+{t:'血液透析',x:'Hemodialysis removes waste products and excess fluid from the blood when the kidneys can no longer do so. During treatment, blood flows through a dialyzer, where small molecules such as urea diffuse across a semipermeable membrane into the dialysate. Patients usually need treatment several times a week, and strict control of fluid and potassium intake is essential.',
+ qs:[{q:'Why is hemodialysis needed?',o:['The kidneys cannot clear waste and fluid','The heart pumps too slowly','The blood lacks oxygen'],a:0,e:'文中第一句：腎臟無法清除廢物與多餘水分時才需要。'},
+     {q:'How does urea leave the blood?',o:['It is digested','It diffuses across a membrane into dialysate','It is filtered by the lungs'],a:1,e:'urea 經半透膜擴散進入透析液。'}]},
+{t:'中藥研究',x:'Many modern studies examine herbal formulas by identifying active compounds and testing them in cell and animal models. However, researchers caution that a positive laboratory result does not guarantee clinical benefit, because dose, preparation, and patient differences all matter.',
+ qs:[{q:'What do researchers caution about?',o:['Lab success may not mean clinical benefit','Herbs are always unsafe','Animal models are never useful'],a:0,e:'文中 caution：實驗室陽性不保證臨床效益。'},
+     {q:'Which factor is NOT mentioned?',o:['Dose','Preparation','Price of herbs'],a:2,e:'提到劑量、製備與患者差異，未提價格。'}]}];
+let R={p:0,ans:{}};
+function readHTML(){const p=PASS[R.p];
+ return `<div class="chips">${PASS.map((x,i)=>`<button class="chip ${R.p===i?'on':''}" onclick="R.p=${i};drawR()">${x.t}</button>`).join('')}</div>
+ <p>${p.x}</p>${p.qs.map((q,qi)=>{const k=R.p+'-'+qi,a=R.ans[k];return `<p><b>${qi+1}. ${q.q}</b></p>`+q.o.map((o,oi)=>`<button class="opt" ${a?'disabled':''} onclick="rdA(${qi},${oi})">${o}</button>`).join('')+
+  (a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?'✓ 正確':'✗ 不正確'}　${q.e}${a.ok?'':`<br>錯因：<select onchange="uc('${a.eid}',this.value)">${opts(CAUSES,'題意誤解')}</select>`}</div>`:'')}).join('')}`}
+const drawR=()=>{const e=$('#rd');if(e)e.innerHTML=readHTML()};
+function rdA(qi,oi){const k=R.p+'-'+qi;if(R.ans[k])return;const p=PASS[R.p],q=p.qs[qi],ok=oi===q.a;
+ R.ans[k]={ok,eid:logAns('英文',ok,`閱讀「${p.t}」：${q.q}`,'題意誤解')};drawR();render_dash()}
+function render_dash(){const d=$('#app .cards');if(d){const t=document.createElement('div');t.innerHTML=dash();d.replaceWith(t.firstElementChild)}}
+
+/* ---------- 複習提醒 ---------- */
+function viewRev(){const t=today(),l=fl(S.reviews).sort((a,b)=>a.due.localeCompare(b.due)),a=l.filter(r=>r.due<=t),b=l.filter(r=>r.due>t);
+ const it=r=>`<div class="row">${tagH(r.sub)}<span class="ti" style="flex:1">${esc(r.title)}</span><span class="dots">${INT.map((_,i)=>`<i class="${i<r.stage?'f':''}"></i>`).join('')}</span>
+ <small class="${r.due<t?'due':''}">${r.due}</small><button onclick="rv('${r.id}',1)">記得 ✓</button><button onclick="rv('${r.id}',0)">忘了 ↺</button></div>`;
+ return `<p class="mu">艾賓豪斯間隔：完成任務或記錄錯題後，依序在第 ${INT.join('、')} 天複習；忘記則從頭開始。</p>
+ <h2>今日與逾期（${a.length}）</h2>${a.map(it).join('')||'<p class="mu">目前沒有待複習項目 🎉</p>'}
+ <h2>即將到來（${b.length}）</h2>${b.map(it).join('')||'<p class="mu">無</p>'}`}
+function rv(id,ok){const r=S.reviews.find(x=>x.id===id);
+ if(ok){r.stage++;if(r.stage>=INT.length)S.reviews=S.reviews.filter(x=>x.id!==id);else r.due=ds(addD(new Date(),INT[r.stage]))}
+ else{r.stage=0;r.due=ds(addD(new Date(),1))}save();render()}
+
+/* ---------- 弱點分析 ---------- */
+const topCause=s=>{const c={};S.errors.filter(e=>e.sub===s).forEach(e=>c[e.cause]=(c[e.cause]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]};
+function viewWeak(){const cc={};S.errors.forEach(e=>cc[e.cause]=(cc[e.cause]||0)+1);const mx=Math.max(1,...Object.values(cc));
+ const g=S.goal,gm=(g.min&&g.max)?Math.round((+g.min+ +g.max)/2*60):'',lw=wkMin(ds(addD(mon(new Date()),-7))).total||wkMin(curW()).total||'';
+ return `<div class="grid2"><div><h2>各科答題正確率</h2>${SUBJ.map(s=>{const st=S.stats[s]||{r:0,t:0},p=st.t?Math.round(st.r/st.t*100):null,ne=S.errors.filter(e=>e.sub===s).length;
+ return `<div class="br"><span style="width:64px">${s}</span><span class="tr"><i style="--c:${COL[s]};width:${p||0}%"></i></span><span style="width:110px;text-align:right">${p===null?'尚無作答':p+'%（'+st.t+' 題）'}・錯 ${ne}</span></div>`}).join('')}</div>
+ <div><h2>錯因分布</h2>${CAUSES.map(c=>`<div class="br"><span style="width:64px">${c}</span><span class="tr"><i style="--c:#787774;width:${(cc[c]||0)/mx*100}%"></i></span><span style="width:24px">${cc[c]||0}</span></div>`).join('')}</div></div>
+ <h2>依答題結果調整下一週</h2><div class="box">下週預計總學習分鐘：<input id="sg" type="number" min="60" step="30" style="width:90px" value="${U.sugT||gm||lw}" placeholder="自行輸入"> 
+ <button class="pb" onclick="mkSug()">產生建議</button><br><small>依近 14 天錯題數與正確率分配各科時間，普通化學計算題優先加權；產生後可先修改再加入。</small><div id="sg2">${sugHTML()}</div></div>
+ <h2>錯題紀錄</h2><div class="box"><b>手動新增</b> <select id="es">${opts(SUBJ,'普通化學')}</select> <input id="eq" placeholder="題目或單元" style="min-width:180px"> <select id="ec">${opts(CAUSES)}</select> <button onclick="addE()">新增</button></div>
+ <div class="sp"><span><input id="sq" placeholder="搜尋錯題、備註…" value="${esc(U.q)}" oninput="U.q=this.value;drawErr()"> <select onchange="U.cf=this.value;drawErr()"><option value="">全部錯因</option>${CAUSES.map(c=>`<option ${U.cf===c?'selected':''}>${c}</option>`).join('')}</select></span>
+ <span><button onclick="exp('csv')">匯出 CSV</button> <button onclick="exp('json')">匯出 JSON</button></span></div><div id="el"></div>`}
+function drawErr(){const q=U.q.toLowerCase(),l=fl(S.errors).filter(e=>(!U.cf||e.cause===U.cf)&&(!q||(e.q+e.note+e.cause+e.sub).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+ $('#el').innerHTML=l.map(e=>`<div class="row"><small>${e.date.slice(5)}</small>${tagH(e.sub)}<input class="ti" value="${esc(e.q)}" onchange="ue('${e.id}','q',this.value)">
+ <select onchange="ue('${e.id}','cause',this.value)">${opts(CAUSES,e.cause)}</select><input placeholder="備註" value="${esc(e.note)}" onchange="ue('${e.id}','note',this.value)" style="width:120px"><button class="x" onclick="de('${e.id}')">✕</button></div>`).join('')||'<p class="mu">沒有符合的錯題。</p>'}
+function ue(id,k,v){S.errors.find(e=>e.id===id)[k]=v;save()}
+function de(id){S.errors=S.errors.filter(e=>e.id!==id);S.reviews=S.reviews.filter(r=>r.src!==id);save();render()}
+function addE(){const q=$('#eq').value.trim();if(!q)return;const s=$('#es').value;logAns(s,false,q,$('#ec').value);const st=S.stats[s];st.t--;save();render()}
+function mkSug(){const tot=Number($('#sg').value);if(!tot||tot<15){U.sug=[];U.sugT='';sugDraw('請先輸入下週預計總學習分鐘。');return}
+ U.sugT=tot;const cut=ds(addD(new Date(),-14)),sc={};
+ SUBJ.forEach(s=>{const st=S.stats[s]||{r:0,t:0};sc[s]=1+S.errors.filter(e=>e.sub===s&&e.date>=cut).length+(st.t?(1-st.r/st.t)*6:0)+(s==='普通化學'?4:0)});
+ const sum=Object.values(sc).reduce((a,b)=>a+b,0),out=[];
+ [...SUBJ].sort((a,b)=>sc[b]-sc[a]).forEach(s=>{const m=Math.max(15,tot*sc[s]/sum),n=Math.ceil(m/45),each=Math.min(45,Math.max(15,Math.round(m/n/5)*5)),tc=topCause(s);
+  for(let i=0;i<n;i++)out.push({sub:s,min:each,title:i===0&&tc?`錯題重做（${tc}）`:TOP[s][(i-(tc?1:0)+TOP[s].length)%TOP[s].length]})});
+ U.sug=out;sugDraw()}
+function sugHTML(m){if(m)return `<p class="mu">${m}</p>`;if(!U.sug)return '';
+ return U.sug.map((t,i)=>`<div class="row">${tagH(t.sub)}<input class="ti" value="${esc(t.title)}" onchange="U.sug[${i}].title=this.value"><input class="mn" type="number" min="15" max="45" step="5" value="${t.min}" onchange="U.sug[${i}].min=clamp(this.value)">分<button class="x" onclick="U.sug.splice(${i},1);sugDraw()">✕</button></div>`).join('')+
+ (U.sug.length?`<p><button class="pb" onclick="applySug()">加入下週計畫（${U.sug.length} 項）</button></p>`:'')}
+const sugDraw=m=>{$('#sg2').innerHTML=sugHTML(m)};
+function applySug(){const w=ds(addD(mon(new Date()),7));U.sug.forEach(t=>S.tasks.push({id:uid(),sub:t.sub,title:t.title,min:t.min,day:'',week:w,done:false}));U.sug=null;U.tab='plan';U.wo=1;save();render()}
+
+/* ---------- 長期計畫與週排程 ---------- */
+const PH=[
+{n:'A 打底',s:'2026-12-14',e:'2027-04-04',wk:'第 1–16 週',f:'化學與生物三科依講義頁數同步推進第一輪，頁數多的章拆成多週，不集中趕完；普化計算題每週必練；英文單字與短文、國文輕量累積',r:'依講義頁數：普化 32%、有機 28%、生物 20%、英文 12%、國文 8%',w:{普通化學:32,有機化學:28,生物:20,英文:12,國文:8}},
+{n:'B 第一輪',s:'2027-04-05',e:'2027-09-19',wk:'第 17–40 週',f:'第一輪持續推進、陸續收尾；★重點章（頁數多）優先重複複習；英文、國文持續',r:'依講義頁數：普化 32%、有機 28%、生物 20%、英文 12%、國文 8%',w:{普通化學:32,有機化學:28,生物:20,英文:12,國文:8}},
+{n:'C 第二輪與歷屆題',s:'2027-09-20',e:'2028-01-09',wk:'第 41–56 週',f:'全科第二輪，加入歷屆題與限時練習，錯題分類回補',r:'依弱點分析調整，普化計算與錯題優先',w:null},
+{n:'D 衝刺',s:'2028-01-10',e:'2028-03-12',wk:'第 57–65 週',f:'整份模擬考、錯題重做、清空複習提醒；最後兩週減量、調整作息',r:'依弱點分析調整',w:null}];
+const TIERS=[{m:32,n:'32 小時以下',h:'12–16 小時',t:840,d:'休假日排 2–3.5 小時整塊，做新進度和限時練習'},{m:40,n:'33–40 小時',h:'8–12 小時',t:540,d:'休假日 1.5–3 小時，新進度為主'},{m:48,n:'41–48 小時',h:'5–8 小時',t:390,d:'以普化計算和錯題為主，少碰新單元'},{m:999,n:'48 小時以上或連續夜班',h:'約 3–4 小時',t:210,d:'只做複習提醒和 15 分鐘小任務，不追進度'}];
+const LT={普通化學:'計算 5 題（限時）',英文:'單字＋短文小任務',生物:'筆記複習',國文:'字詞與成語',有機化學:'官能基複習'};
+const phaseOf=w=>w<PH[0].s?PH[0]:(PH.find(p=>w>=p.s&&w<=p.e)||PH[3]);
+const weakW=()=>{const cut=ds(addD(new Date(),-14)),o={};SUBJ.forEach(s=>{const st=S.stats[s]||{r:0,t:0};o[s]=1+S.errors.filter(e=>e.sub===s&&e.date>=cut).length+(st.t?(1-st.r/st.t)*6:0)+(s==='普通化學'?4:0)});return o};
+S.cp||={};
+const CH={
+普通化學:[['CH0 快速入門化學的最少必要知識',54],['CH1 原子構造與週期表',69],['CH2 化學鍵理論和分子形狀',126],['CH3 基礎有機觀念',66],['CH4 化學物質的命名',23],['CH5 化學分子結構資訊的取得',70],['CH6 溶液中的化學反應',101],['CH7 氣體',57],['CH8 液體和固體',63],['CH9 物理平衡反應',88],['CH10 化學熱力學',64],['CH11 化學平衡',58],['CH12 酸鹼鹽的計算',89],['CH13 電化學',55],['CH14 化學動力學',70],['CH15 核化學',33],['CH16 各種元素的化學行為趨勢',20]],
+有機化學:[['CH0 有機基礎觀念',81],['CH1 烷類',39],['CH2 立體化學',71],['CH3 環狀化合物',23],['CH4 鹵烷',57],['CH5 烯類',110],['CH6 共軛多烯',52],['CH7 炔類',39],['CH8 芳香族化合物',112],['CH9 醇類',96],['CH10 醛類、酮類',180],['CH11 酸和酸的衍生物',66],['CH12 胺類',33],['CH13 生物有機化學',36],['CH14 結構探測',110],['CH15 困難題型',36]],
+生物:[['CH1 生物概論及生物化學',47],['CH2 細胞學',56],['CH3 酵素學',11],['CH4 生物能量學（粒線體、葉綠體）',53],['CH5 細胞遺傳學',14],['CH6 古典遺傳學',35],['CH7 分子生物學及遺傳工程',97],['CH8-1 動物生理學概論',3],['CH8-2 循環系統',25],['CH8-3 免疫系統',33],['CH8-4 呼吸系統',14],['CH8-5 排泄系統',16],['CH8-6 內分泌系統',33],['CH8-7 生殖系統',15],['CH8-8 胚胎學及生物發育遺傳學',17],['CH8-9 骨骼肌肉系統',15],['CH8-10 神經感覺系統',52],['CH8-11 消化系統',20],['CH9 演化論',46],['CH10 生態學‧行為學',35],['CH11-1 病毒學',24],['CH11-2 細菌學',21],['CH11-3 原生生物學',10],['CH11-4 真菌學',13],['CH11-5 植物學（含植物生理）',68],['CH11-6 動物分類學',13]]};
+const K={普通化學:5,有機化學:4,生物:3.5},WSH={普通化學:.32,有機化學:.28,生物:.2},PHRS0=9;let PHRS=PHRS0;
+const STAR=(s,p)=>p>=(s==='生物'?45:80),FAC=(r,st)=>r===1?1:r===2?(st?.6:.4):(st?.5:0);
+function chTitle(s,m){const q=CH[s];if(!q)return null;const c=S.cp[s]||(S.cp[s]={i:0,u:0,r:1}),nd=()=>{const p=q[c.i][1];return Math.round(p*K[s]*FAC(c.r,STAR(s,p)))};
+ let g=0;while(nd()<=0&&g++<99){c.i++;c.u=0;if(c.i>=q.length){c.i=0;c.r++}}
+ const [n,p]=q[c.i],tot=nd(),parts=Math.max(1,Math.ceil(tot/45)),part=Math.min(parts,Math.floor(c.u/45)+1);
+ const t=(c.r>1?'【第'+c.r+'輪】':'')+(STAR(s,p)?'★':'')+n+`（${p} 頁・${part}/${parts}）`;c.u+=m;if(c.u>=tot){c.i++;c.u=0;if(c.i>=q.length){c.i=0;c.r++}}return t}
+function proj(h){const o={};Object.keys(WSH).forEach(s=>{const wk=h*60*WSH[s]*.75;let t=0;const rows=[];for(let r=1;r<=3;r++)CH[s].forEach(([n,p])=>{const f=FAC(r,STAR(s,p));if(!f)return;const a=Math.floor(t/wk)+1;t+=Math.round(p*K[s]*f);rows.push([r,n,p,a,Math.max(a,Math.ceil(t/wk))])});o[s]=rows});return o}
+function chBox(){const P=proj(PHRS);return `<div class="box"><h2 style="margin-top:0">各科章節進度（依講義頁數）</h2><small>每章時間＝頁數 × 每頁分鐘（普化 5、有機 4、生物 3.5），頁數多的章會拆成多週，不會幾天趕完。★＝重點章（化學 ≥80 頁、生物 ≥45 頁），第二、三輪優先重複。排程依序取用下一章；已讀到別處可在此改。</small>`+Object.keys(CH).filter(s=>WSH[s]).map(s=>{const c=S.cp[s]||{i:0,r:1};return `<p><b>${s}</b>　目前：<select onchange="setCp('${s}',this.value)">${CH[s].map((x,i)=>`<option value="${i}" ${i===c.i?'selected':''}>${STAR(s,x[1])?'★':''}${x[0]}（${x[1]} 頁）</option>`).join('')}</select>${c.r>1?` 第 ${c.r} 輪`:''}</p>`}).join('')+`<p>推估用平均每週讀書 <input type="number" min="3" max="30" step="0.5" value="${PHRS}" style="width:70px" onchange="PHRS=+this.value||PHRS0;render()"> 小時（只用來推估，不是固定目標）</p>`+Object.entries(P).map(([s,rows])=>`<details><summary><b>${s}</b>　共 ${CH[s].reduce((a,x)=>a+x[1],0)} 頁・第一輪約第 ${rows.filter(x=>x[0]===1).slice(-1)[0][4]} 週完成</summary><div class="tw"><table><tr><th>輪次</th><th>章節</th><th>預計週次</th></tr>${rows.filter(x=>x[3]<=65).map(x=>`<tr><td>${x[0]}</td><td>${STAR(s,x[2])?'★':''}${x[1]}（${x[2]} 頁）</td><td>第 ${x[3]}–${Math.min(65,x[4])} 週${x[4]>65?'（未完）':''}</td></tr>`).join('')}</table></div></details>`).join('')+`</div>`}
+const CH_OLD={
+普通化學:[['CH0 快速入門化學的最少必要知識',2],['CH1 原子構造與週期表',3],['CH2 化學鍵理論和分子形狀',4],['CH3 基礎有機觀念',2],['CH4 化學物質的命名',2],['CH5 化學分子結構資訊的取得',2],['CH6 溶液中的化學反應',5],['CH7 氣體',4],['CH8 液體和固體',3],['CH9 物理平衡反應',3],['CH10 化學熱力學',5],['CH11 化學平衡',5],['CH12 酸鹼鹽的計算',6],['CH13 電化學',4],['CH14 化學動力學',3],['CH15 核化學',2],['CH16 各種元素的化學行為趨勢',3]],
+有機化學:[['CH0 有機基礎觀念',3],['CH1 烷類',3],['CH2 立體化學',4],['CH3 環狀化合物',3],['CH4 鹵烷',5],['CH5 烯類',5],['CH6 共軛多烯',3],['CH7 炔類',2],['CH8 芳香族化合物',6],['CH9 醇類',5],['CH10 醛類、酮類',6],['CH11 酸和酸的衍生物',6],['CH12 胺類',4],['CH13 生物有機化學',4],['CH14 結構探測',4],['CH15 困難題型',4]],
+生物:[['CH1 生物概論及生物化學',4],['CH2 細胞學',4],['CH3 酵素學',3],['CH4-1 生物能量學：粒線體',3],['CH4-2 生物能量學：葉綠體',2],['CH5 細胞遺傳學',3],['CH6 古典遺傳學',3],['CH7 分子生物學及遺傳工程',4],['CH8-1 動物生理學概論',1],['CH8-2 循環系統',4],['CH8-3 免疫系統',6],['CH8-4 呼吸系統',2],['CH8-5 排泄系統',4],['CH8-6 內分泌系統',6],['CH8-7 生殖系統',3],['CH8-8 胚胎學及生物發育遺傳學',4],['CH8-9 骨骼肌肉系統',3],['CH8-10 神經感覺系統',10],['CH8-11 消化系統',3],['CH9 演化論',3],['CH10 生態學‧行為學',3],['CH11-1 病毒學',4],['CH11-2 細菌學',3],['CH11-3 原生生物學',2],['CH11-4 真菌學',3],['CH11-5 植物學（含植物生理）',13],['CH11-6 動物分類學',4]]};
+function chTitleOld(s,m){const q=CH_OLD[s];if(!q)return null;const c=S.cp[s]||(S.cp[s]={i:0,u:0,r:1}),[n,u]=q[c.i],p=Math.min(u,Math.floor(c.u/45)+1);
+ const t=(c.r>1?'【第'+c.r+'輪】':'')+n+(u>1?`（${p}/${u}）`:'');c.u+=m;if(c.u>=u*45){c.i++;c.u=0;if(c.i>=q.length){c.i=0;c.r++}}return t}
+if(!S.seed2){S.seed2=1;S.tasks.filter(t=>/^sd/.test(t.id)).sort((a,b)=>a.week.localeCompare(b.week)||a.day-b.day).forEach(t=>{if(t.min>=30&&CH[t.sub]){const nt=chTitle(t.sub,t.min);if(!t.done)t.title=nt}});save()}
+if(!S.seed3){S.seed3=1;S.cp={};S.tasks.filter(t=>/^sd/.test(t.id)).sort((a,b)=>a.week.localeCompare(b.week)||a.day-b.day).forEach(t=>{if(t.min>=30&&CH[t.sub]){const nt=chTitle(t.sub,t.min);if(!t.done)t.title=nt}});save()}
+function chBoxOld(){const E=[['A 打底','普化 CH0–CH14｜生物 CH1–CH7、CH8 前段｜有機 CH0–CH1'],['B 第一輪','有機 CH2–CH15（第一輪完成）｜生物 CH8 後段–CH11 大部分｜普化 補完 CH15–16，之後第二輪計算強化'],['C 第二輪','全科第二輪＋歷屆題；生物第一輪收尾'],['D 衝刺','模擬考與錯題，不再開新章']];
+ return `<div class="box"><h2 style="margin-top:0">各科章節進度（依補習班講義）</h2><small>排程時會依序取用下一章；若你已讀到別處，可在此改成目前章節。章節時間為估計值，每週約 9 小時估算，實際依工時自動順延。</small>`+['普通化學','有機化學','生物'].map(s=>{const c=S.cp[s]||{i:0,r:1};return `<p><b>${s}</b>　目前：<select onchange="setCp('${s}',this.value)">${CH[s].map((x,i)=>`<option value="${i}" ${i===c.i?'selected':''}>${x[0]}</option>`).join('')}</select>${c.r>1?` 第 ${c.r} 輪`:''}</p>`}).join('')+`<div class="tw"><table><tr><th>階段</th><th>預估章節進度</th></tr>${E.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table></div></div>`}
+function setCp(s,i){S.cp[s]={i:+i,u:0,r:(S.cp[s]||{r:1}).r};save();render()}
+function genWeek(h,off,w){const t=TIERS.find(x=>h<=x.m),wt=phaseOf(w).w||weakW(),sm=SUBJ.reduce((a,s)=>a+wt[s],0),N=Math.round(t.t/15);
+ const q=SUBJ.map(s=>({s,n:Math.floor(N*wt[s]/sm),r:N*wt[s]/sm%1}));const L=N-q.reduce((a,x)=>a+x.n,0);[...q].sort((a,b)=>b.r-a.r).slice(0,L).forEach(x=>x.n++);
+ q.sort((a,b)=>wt[b.s]-wt[a.s]);const pool=[];while(pool.length<N)q.forEach(x=>{if(x.n>0){pool.push(x.s);x.n--}});
+ const wd=[0,1,2,3,4,5,6].filter(d=>!off.includes(d)),ln=t.m>=999?1:2,out=[],k={};
+ const mk=(d,s,m,title)=>out.push({id:uid(),sub:s,title,min:m,day:String(d),week:w,done:false});
+ wd.forEach(d=>{for(let i=0;i<ln&&pool.length;i++){const s=pool.shift();mk(d,s,15,LT[s])}});
+ const days=off.length?off:wd;
+ days.forEach((d,i)=>{const c=pool.splice(0,Math.ceil(pool.length/(days.length-i))),g={};c.forEach(s=>g[s]=(g[s]||0)+1);
+  Object.entries(g).forEach(([s,n])=>{while(n>0){const u=Math.min(3,n);n-=u;k[s]=(k[s]||0)+1;mk(d,s,u*15,chTitle(s,u*15)||TOP[s][(k[s]-1)%TOP[s].length])}})});
+ return out}
+function nextPanel(){const n=new Date(),nw=ds(addD(mon(n),7)),c=S.tasks.filter(t=>t.week===nw).length,sun=n.getDay()===0&&n.getHours()>=19;
+ return `<div class="box ${sun&&!c?'ban':''}"><b>${sun&&!c?'⏰ 週日晚上 7 點，該排下週了':'下週排程（建議每週日晚上 7 點進行）'}</b>
+ <div>下週工時 <input id="nh" type="number" min="0" max="100" style="width:70px" placeholder="40"> 小時　休假日：${DAYS.map((d,i)=>`<label><input type="checkbox" class="od" value="${i}"> ${d}</label>`).join(' ')}</div>
+ <small>留空則依預設：每週 40 小時、休假 2 天（週一、週五）。下週目前已有 ${c} 項任務，產生的內容會追加在後面。</small><br><button class="pb" onclick="genNext()">依工時產生下週計畫</button></div>`}
+function genNext(){const h=Number($('#nh').value)||40;let off=[...document.querySelectorAll('.od:checked')].map(x=>+x.value);if(!off.length)off=[0,4];
+ S.tasks.push(...genWeek(h,off,ds(addD(mon(new Date()),7))));U.wo=1;save();render()}
+function sunBar(){const n=new Date();return n.getDay()===0&&n.getHours()>=19&&!S.tasks.some(t=>t.week===ds(addD(mon(n),7)))?`<div class="box ban">⏰ 週日晚上 7 點：該排下週讀書進度了。 <button class="pb" onclick="U.tab='plan';U.wo=0;render()">前往排程</button></div>`:''}
+function viewRef(){const w=curW(),n=Math.floor((new Date(w+'T00:00:00')-new Date('2026-12-14T00:00:00'))/6048e5)+1,p=phaseOf(w);
+ return `<div class="box"><h2 style="margin-top:0">四個階段・整體時程架構（15 個月、65 週）</h2><p>2026-12-14 起算，至 2028 年 3 月中旬（暫定，以 117 年簡章公布日期為準）。${n>=1&&n<=65?`目前：<b>第 ${n} / 65 週</b>，${p.n}。`:''}</p>
+ <div class="tw"><table><tr><th>階段</th><th>週次／日期</th><th>重點</th><th>時間比例</th></tr>${PH.map(x=>`<tr class="${x===p?'cur':''}"><td><b>${x.n}</b></td><td>${x.wk}<br><small>${x.s} → ${x.e}</small></td><td>${x.f}</td><td>${x.r}</td></tr>`).join('')}</table></div>
+ <small>普通化學計算題為全程優先；C、D 階段的比例會依你的答題結果自動調整。</small></div>
+ <div class="box"><h2 style="margin-top:0">依每週工時調整讀書量</h2><div class="tw"><table><tr><th>當週工時</th><th>建議讀書量</th><th>做法</th></tr>${TIERS.map(t=>`<tr><td><b>${t.n}</b></td><td>${t.h}</td><td>${t.d}</td></tr>`).join('')}</table></div>
+ <p>上班日只排 15–30 分鐘：先清複習提醒，再加單字或 1–2 題計算；夜班前後睡眠優先，可直接跳過。範圍僅供參考，可依體力調整。</p></div>${chBox()}`}
+
+/* ---------- 匯出 ---------- */
+function exp(k){let txt;
+ if(k==='json')txt=JSON.stringify(S,null,1);
+ else{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',rv=id=>{const r=S.reviews.find(x=>x.src===id);return r?`第 ${r.stage}/${INT.length} 階段，下次 ${r.due}`:'已完成'};
+  txt='日期,科目,題目/單元,錯因,備註,複習狀態\n'+fl(S.errors).map(e=>[e.date,e.sub,e.q,e.cause,e.note,rv(e.id)].map(q).join(',')).join('\n')}
+ const m=$('#md');m.hidden=false;m.innerHTML=`<div class="sp"><b>匯出內容（${k.toUpperCase()}）</b><span><button class="pb" onclick="cp()">複製</button> <button onclick="$('#md').hidden=true">關閉</button></span></div><textarea id="ex" class="big" readonly>${esc(txt)}</textarea><small>複製後可貼到 Excel、Google 試算表或記事本保存。</small>`;m.scrollIntoView()}
+function cp(){const t=$('#ex');t.select();try{navigator.clipboard.writeText(t.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(_){}}}
+render();
+</script></body></html>
