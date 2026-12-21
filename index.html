@@ -41,9 +41,11 @@ button{cursor:pointer}button:hover{background:var(--hv)}
 textarea.big{width:100%;height:240px;font:12px monospace}
 .sum{padding:8px 12px;background:var(--hv);border-radius:6px}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}tr.cur td{background:var(--hv)}.ban{border-color:var(--ac);background:var(--hv)}
+.opt2{display:block;margin:3px 0;cursor:pointer}h3{font-size:16px;margin:12px 0 6px}h4{margin:12px 0 4px}
 </style></head>
 <body><div class="wrap">
 <h1>📚 後中醫入學考・讀書追蹤</h1>
+<div class="chips"><button class="chip" onclick="synUI()">☁ 同步設定</button><button class="chip" onclick="exp('json')">匯出備份</button><button class="chip" onclick="imp()">匯入備份</button><small id="syn"></small></div>
 <div id="app"></div>
 <div id="md" hidden class="box"></div>
 </div>
@@ -62,7 +64,7 @@ const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.
 const today=()=>ds(new Date()),curW=()=>ds(mon(new Date()));
 let S;try{S=JSON.parse(localStorage.getItem('tcm1'))}catch(e){}
 S=S||{};S.tasks||=[];S.errors||=[];S.reviews||=[];S.stats||={};S.sessions||=[];S.goal||={min:'',max:''};
-const save=()=>{try{localStorage.setItem('tcm1',JSON.stringify(S))}catch(e){}};
+const save=()=>{if(window.stamp)stamp();try{localStorage.setItem('tcm1',JSON.stringify(S))}catch(e){}if(window.schedSync)schedSync()};
 const SD=(w,a)=>a.map(([d,sub,title,min],i)=>({id:'sd'+w+i,sub,title,min,day:String(d),week:w,done:false}));
 if(!S.seed1){S.seed1=1;S.tasks.push(...SD('2026-12-14',[[4,'普通化學','莫耳與單位換算',45],[4,'英文','生命科學短文閱讀 1 篇',30],[5,'英文','單字 15 分鐘',15],[5,'普通化學','限時計算 5 題',15],[6,'英文','短文閱讀 1 篇',15],[6,'普通化學','清複習提醒與錯題回看',15]]),...SD('2026-12-21',[[0,'普通化學','莫耳濃度與稀釋題',45],[0,'普通化學','限時計算練習',30],[0,'生物','第一輪：細胞與生物分子',45],[0,'英文','生命科學短文閱讀',30],[0,'國文','文言字詞與節氣常識',30],[4,'普通化學','氣體與化學計量',45],[4,'普通化學','錯題重做（計算）',30],[4,'生物','第一輪：酵素與代謝',45],[4,'英文','醫學單字與短文',30],[4,'有機化學','預習：官能基總覽',30],[1,'普通化學','計算 5 題（限時）',15],[1,'英文','單字 15 分鐘',15],[2,'普通化學','單位換算 5 題',15],[2,'生物','筆記複習',15],[3,'普通化學','計算 5 題（限時）',15],[3,'國文','字詞與成語',15],[5,'英文','短文閱讀 1 篇',15],[5,'普通化學','限時計算 5 題',15],[6,'普通化學','清複習提醒與錯題回看',15],[6,'生物','筆記複習',15]]));save()}
 let U={tab:'plan',f:'全部',wo:0,q:'',cf:'',sug:null};
@@ -86,11 +88,11 @@ function dash(){const w=curW(),m=wkMin(w),tk=S.tasks.filter(t=>t.week===w),dn=tk
  <div class="bars">${SUBJ.map(s=>`<div class="br"><span style="width:64px">${s}</span><span class="tr"><i style="--c:${COL[s]};width:${m.bs[s]/mx*100}%"></i></span><span style="width:52px;text-align:right">${m.bs[s]} 分</span></div>`).join('')}</div>`}
 
 function render(){
- const tabs=[['plan','本週計畫'],['today','今日練習'],['rev','複習提醒'],['weak','弱點分析'],['ref','備考藍圖']];
+ const tabs=[['plan','本週計畫'],['today','今日練習'],['rev','複習提醒'],['weak','弱點分析'],['ref','備考藍圖'],['kp','考題重點']];
  $('#app').innerHTML=dash()+sunBar()+`<div class="tabs">${tabs.map(t=>`<button class="${U.tab===t[0]?'on':''}" onclick="U.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>
  <div class="chips">${['全部',...SUBJ].map(s=>`<button class="chip ${U.f===s?'on':''}" onclick="U.f='${s}';render()">${s}</button>`).join('')}</div>`+
- ({plan:viewPlan,today:viewToday,rev:viewRev,weak:viewWeak,ref:viewRef})[U.tab]();
- if(U.tab==='weak')drawErr();
+ ({plan:viewPlan,today:viewToday,rev:viewRev,weak:viewWeak,ref:viewRef,kp:viewKP})[U.tab]();
+ if(U.tab==='weak')drawErr();if(U.tab==='kp')kpOpts();
 }
 
 /* ---------- 本週計畫 ---------- */
@@ -119,9 +121,9 @@ function addT(){const t=$('#nt').value.trim();if(!t)return;
 const clamp=v=>Math.min(45,Math.max(15,Math.round(Number(v)||30)));
 function tg(id){const t=S.tasks.find(x=>x.id===id);t.done=!t.done;
  if(t.done){t.doneAt=today();S.reviews.push({id:uid(),src:id,sub:t.sub,title:t.title,stage:0,due:ds(addD(new Date(),INT[0]))})}
- else S.reviews=S.reviews.filter(r=>r.src!==id);save();render()}
+ else rmRev(r=>r.src===id);save();render()}
 function ut(id,k,v){const t=S.tasks.find(x=>x.id===id);t[k]=k==='min'?clamp(v):v;save();render()}
-function dt(id){S.tasks=S.tasks.filter(t=>t.id!==id);S.reviews=S.reviews.filter(r=>r.src!==id);save();render()}
+function dt(id){S.tasks=S.tasks.filter(t=>t.id!==id);S.del=(S.del||[]).concat(id);rmRev(r=>r.src===id);save();render()}
 
 /* ---------- 紀錄答題與錯題 ---------- */
 function logAns(sub,ok,desc,cause){const st=S.stats[sub]||={r:0,t:0};st.t++;if(ok)st.r++;let id=null;
@@ -135,7 +137,7 @@ function viewToday(){const w=curW(),di=String((new Date().getDay()+6)%7);
  const tk=fl(S.tasks.filter(t=>t.week===w&&(String(t.day)===di||t.day==='')));
  return `<h2>今天的任務（${DAYS[di]}）</h2>${tk.length?tk.map(row).join(''):'<p class="mu">今天沒有排定任務。</p>'}
  <div class="grid2"><div><h2>🧪 普通化學計算題・限時練習</h2><div class="box" id="dr">${drillHTML()}</div></div>
- <div><h2>📖 英文生命科學／醫學短文</h2><div class="box" id="rd">${readHTML()}</div></div></div>`}
+ </div><h2>📝 仿考題練習（依學習進度，附歷屆出處）</h2><div class="box" id="mq">${mqHTML()}</div><h2>📖 英文短文：先作答，再看解析</h2><div class="box" id="rd">${rpHTML()}</div><h2>🔤 單字本與 Anki 匯出</h2><div class="box" id="vb">${vocabHTML()}</div>`}
 
 let D={st:'idle',dur:10,n:0,ok:0,fb:null},T=null;
 const rn=n=>Math.floor(Math.random()*n),pk=a=>a[rn(a.length)],r1=(x,d=2)=>+x.toFixed(d);
@@ -147,7 +149,7 @@ const GEN=[
 ()=>{const n=pk([0.5,1,2]),T=pk([273,300,350]),V=pk([5,10,22.4]),a=n*0.0821*T/V;return{q:`${n} mol 理想氣體在 ${T} K、${V} L 容器中，壓力為多少 atm？（R = 0.0821）`,a,u:'atm',sol:`P = nRT ÷ V = ${n}×0.0821×${T}÷${V} = ${r1(a,3)} atm`}},
 ()=>{const x=pk([4,8,12,20]);return{q:`2H₂ + O₂ → 2H₂O（H=1, O=16）。${x} g H₂ 最多可生成多少 g H₂O？`,a:9*x,u:'g',sol:`${x}÷2 = ${x/2} mol H₂ → ${x/2} mol H₂O × 18 = ${9*x} g`}}];
 function drillHTML(){
- if(D.st==='idle')return `<p class="mu">練習速度與準確度；答錯會自動進入錯題紀錄與複習排程。</p>
+ if(D.st==='idle')return `<p class="mu">練習速度與準確度（程式自動出題，非歷屆題；歷屆仿考題請見下方「仿考題練習」）；答錯會自動進入錯題紀錄與複習排程。</p>
  <label>時間 <select id="dd">${[5,10,15,20].map(x=>`<option ${x==D.dur?'selected':''}>${x}</option>`).join('')}</select> 分鐘</label>
  <button class="pb" onclick="dStart()">開始限時練習</button>${D.sum?`<p class="sum">${D.sum}</p>`:''}`;
  const q=D.q;
@@ -163,7 +165,7 @@ function dAns(){const v=parseFloat($('#ai').value);if(isNaN(v))return;const q=D.
  D.n++;if(ok)D.ok++;const eid=logAns('普通化學',ok,`${q.q} → 正解 ${r1(q.a,3)} ${q.u}（你答 ${v}）`,'計算錯誤');D.fb={ok,sol:q.sol,eid};drawD()}
 function dNext(){D.q=pk(GEN)();D.fb=null;drawD()}
 function dEnd(){clearInterval(T);const min=Math.min(D.dur,Math.max(1,Math.round((Date.now()-D.t0)/60000)));
- S.sessions.push({date:today(),sub:'普通化學',min});const n=D.n,o=D.ok,d=D.dur;
+ S.sessions.push({date:today(),sub:'普通化學',min,t:Date.now()});const n=D.n,o=D.ok,d=D.dur;
  D={st:'idle',dur:d,n:0,ok:0,fb:null,sum:`完成 ${n} 題，答對 ${o} 題${n?`（${Math.round(o/n*100)}%）`:''}，用時約 ${min} 分鐘`};save();render()}
 
 const PASS=[
@@ -191,7 +193,7 @@ function viewRev(){const t=today(),l=fl(S.reviews).sort((a,b)=>a.due.localeCompa
  <h2>今日與逾期（${a.length}）</h2>${a.map(it).join('')||'<p class="mu">目前沒有待複習項目 🎉</p>'}
  <h2>即將到來（${b.length}）</h2>${b.map(it).join('')||'<p class="mu">無</p>'}`}
 function rv(id,ok){const r=S.reviews.find(x=>x.id===id);
- if(ok){r.stage++;if(r.stage>=INT.length)S.reviews=S.reviews.filter(x=>x.id!==id);else r.due=ds(addD(new Date(),INT[r.stage]))}
+ if(ok){r.stage++;if(r.stage>=INT.length)rmRev(x=>x.id===id);else r.due=ds(addD(new Date(),INT[r.stage]))}
  else{r.stage=0;r.due=ds(addD(new Date(),1))}save();render()}
 
 /* ---------- 弱點分析 ---------- */
@@ -205,12 +207,12 @@ function viewWeak(){const cc={};S.errors.forEach(e=>cc[e.cause]=(cc[e.cause]||0)
  <button class="pb" onclick="mkSug()">產生建議</button><br><small>依近 14 天錯題數與正確率分配各科時間，普通化學計算題優先加權；產生後可先修改再加入。</small><div id="sg2">${sugHTML()}</div></div>
  <h2>錯題紀錄</h2><div class="box"><b>手動新增</b> <select id="es">${opts(SUBJ,'普通化學')}</select> <input id="eq" placeholder="題目或單元" style="min-width:180px"> <select id="ec">${opts(CAUSES)}</select> <button onclick="addE()">新增</button></div>
  <div class="sp"><span><input id="sq" placeholder="搜尋錯題、備註…" value="${esc(U.q)}" oninput="U.q=this.value;drawErr()"> <select onchange="U.cf=this.value;drawErr()"><option value="">全部錯因</option>${CAUSES.map(c=>`<option ${U.cf===c?'selected':''}>${c}</option>`).join('')}</select></span>
- <span><button onclick="exp('csv')">匯出 CSV</button> <button onclick="exp('json')">匯出 JSON</button></span></div><div id="el"></div>`}
+ <span><button onclick="exp('csv')">匯出 CSV</button> <button onclick="exp('json')">匯出 JSON</button> <button onclick="imp()">匯入備份</button></span></div><div id="el"></div>`}
 function drawErr(){const q=U.q.toLowerCase(),l=fl(S.errors).filter(e=>(!U.cf||e.cause===U.cf)&&(!q||(e.q+e.note+e.cause+e.sub).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
  $('#el').innerHTML=l.map(e=>`<div class="row"><small>${e.date.slice(5)}</small>${tagH(e.sub)}<input class="ti" value="${esc(e.q)}" onchange="ue('${e.id}','q',this.value)">
  <select onchange="ue('${e.id}','cause',this.value)">${opts(CAUSES,e.cause)}</select><input placeholder="備註" value="${esc(e.note)}" onchange="ue('${e.id}','note',this.value)" style="width:120px"><button class="x" onclick="de('${e.id}')">✕</button></div>`).join('')||'<p class="mu">沒有符合的錯題。</p>'}
 function ue(id,k,v){S.errors.find(e=>e.id===id)[k]=v;save()}
-function de(id){S.errors=S.errors.filter(e=>e.id!==id);S.reviews=S.reviews.filter(r=>r.src!==id);save();render()}
+function de(id){S.errors=S.errors.filter(e=>e.id!==id);S.del=(S.del||[]).concat(id);rmRev(r=>r.src===id);save();render()}
 function addE(){const q=$('#eq').value.trim();if(!q)return;const s=$('#es').value;logAns(s,false,q,$('#ec').value);const st=S.stats[s];st.t--;save();render()}
 function mkSug(){const tot=Number($('#sg').value);if(!tot||tot<15){U.sug=[];U.sugT='';sugDraw('請先輸入下週預計總學習分鐘。');return}
  U.sugT=tot;const cut=ds(addD(new Date(),-14)),sc={};
@@ -283,6 +285,158 @@ function viewRef(){const w=curW(),n=Math.floor((new Date(w+'T00:00:00')-new Date
  <div class="box"><h2 style="margin-top:0">依每週工時調整讀書量</h2><div class="tw"><table><tr><th>當週工時</th><th>建議讀書量</th><th>做法</th></tr>${TIERS.map(t=>`<tr><td><b>${t.n}</b></td><td>${t.h}</td><td>${t.d}</td></tr>`).join('')}</table></div>
  <p>上班日只排 15–30 分鐘：先清複習提醒，再加單字或 1–2 題計算；夜班前後睡眠優先，可直接跳過。範圍僅供參考，可依體力調整。</p></div>${chBox()}`}
 
+/* ---------- 題庫・考題重點・單字本 ---------- */
+S.packs||=[];S.vocab||=[];S.kp||=[];S.att||={};
+const BP=[
+{id:'r-hd',k:'read',t:'血液透析（示範題組）',
+ s:[
+ {e:'Hemodialysis is a treatment that removes waste products and excess fluid from the blood when the kidneys can no longer do so.',z:'血液透析是一種治療方式，當腎臟已無法清除血液中的廢物與多餘水分時，用來代為移除。',n:'do so 代替前面的 remove waste products and excess fluid；no longer＝不再。'},
+ {e:'During a session, blood is pumped through a dialyzer, which contains thousands of hollow fibers made of a semipermeable membrane.',z:'治療過程中，血液被幫浦送進透析器，裡面有數千條由半透膜製成的中空纖維。',n:'session＝一次治療；which 引導補充說明 dialyzer 的子句；semipermeable＝半透性的。'},
+ {e:'Small molecules such as urea and potassium diffuse from the blood into the dialysate, a fluid that flows in the opposite direction.',z:'尿素和鉀等小分子從血液擴散到透析液中，透析液是朝相反方向流動的液體。',n:'dialysate 後面逗號接的是同位語，用來解釋透析液；diffuse＝擴散（由高濃度往低濃度）。'},
+ {e:'Because blood and dialysate move in opposite directions, the concentration gradient is maintained along the entire length of the membrane.',z:'因為血液與透析液流向相反，整段膜上都能維持濃度梯度。',n:'Because 表原因；concentration gradient＝濃度梯度；maintain＝維持。'},
+ {e:'Large molecules, including most proteins and blood cells, are too big to pass through the pores and therefore stay in the blood.',z:'大分子，包括大多數蛋白質與血球，因為太大無法通過膜孔，所以留在血液中。',n:'too…to＝太…而不能；including 後面是舉例。'},
+ {e:'Most patients need treatment three times a week, and each session lasts about four hours.',z:'多數病人每週需要治療三次，每次約持續四小時。',n:'three times a week＝每週三次；last 在此是動詞「持續」。'},
+ {e:'Between sessions, patients must limit their intake of fluid and potassium, since the body cannot excrete them efficiently.',z:'兩次治療之間，病人必須限制水分與鉀的攝取，因為身體無法有效排出它們。',n:'intake＝攝入量；since 在此表原因（不是「自從」）；excrete＝排泄。'},
+ {e:'Although dialysis can prolong life, it cannot replace all kidney functions, such as the production of erythropoietin, so many patients also develop anemia.',z:'雖然透析可以延長生命，但無法取代腎臟的所有功能，例如紅血球生成素的製造，因此許多病人也會發生貧血。',n:'Although 表讓步；such as 舉例；so 表結果；develop 此處＝（疾病）發生。'}],
+ q:[
+ {q:'What is the main purpose of hemodialysis?',qz:'血液透析的主要目的是什麼？',o:['To remove wastes and excess fluid when the kidneys fail','To supply the blood with extra oxygen','To replace every function of the kidneys','To increase the number of blood cells'],oz:['在腎臟衰竭時移除廢物與多餘水分','為血液補充額外氧氣','取代腎臟的所有功能','增加血球數量'],a:0,w:'第 1 句直接定義：腎臟 can no longer do so 時，移除廢物與多餘水分。',v:'waste products 廢物；excess 過量的；fail 衰竭。',x:'C 看似合理，但第 8 句說透析 cannot replace all kidney functions；every／all 這類全稱字眼常是陷阱。'},
+ {q:'Why do blood and dialysate flow in opposite directions?',qz:'為什麼血液與透析液要朝相反方向流動？',o:['To keep the fluids from mixing','To make the treatment last longer','To maintain the concentration gradient along the membrane','To prevent proteins from leaving the blood'],oz:['避免兩種液體混在一起','讓治療持續更久','在整段膜上維持濃度梯度','避免蛋白質離開血液'],a:2,w:'第 4 句 Because…opposite directions, the concentration gradient is maintained…，直接說明原因。',v:'gradient 梯度；maintain 維持；along the entire length 沿著整段長度。',x:'A、D 是真實現象但不是「流向相反」的原因；題目問 why，要回頭找 because 後的因果，不是挑看起來合理的說法。'},
+ {q:'The word "excrete" in the passage is closest in meaning to ______.',qz:'文中 "excrete" 一字最接近下列哪個意思？',o:['absorb','remove from the body','store','produce'],oz:['吸收','排出體外','儲存','製造'],a:1,w:'第 7 句：身體無法有效 excrete 水分與鉀，所以必須限制攝取，代表身體排不掉。',v:'excrete 排泄（ex- 向外）；absorb 吸收；store 儲存。',x:'excrete（排泄）與 secrete（分泌）字形相近易混淆；用 ex-「向外」記憶。'},
+ {q:'Which of the following is LEAST likely to pass through the membrane?',qz:'下列何者最不可能通過半透膜？',o:['Urea','Potassium','Small waste molecules','Red blood cells'],oz:['尿素','鉀','小的廢物分子','紅血球'],a:3,w:'第 5 句：蛋白質與血球太大，無法通過膜孔，留在血液中。',v:'pore 膜孔；blood cells 血球。',x:'LEAST 是反向題，容易看成 most；先圈出 LEAST，再把題目改寫成「最不能通過的」。'},
+ {q:'Why do many dialysis patients also develop anemia?',qz:'為什麼許多透析病人也會發生貧血？',o:['Dialysis removes too many red blood cells','Patients are not allowed to eat protein','The kidneys also make erythropoietin, which dialysis cannot replace','The dialyzer destroys hemoglobin'],oz:['透析會移除太多紅血球','病人不能吃蛋白質','腎臟也負責製造紅血球生成素，而透析無法取代','透析器會破壞血紅素'],a:2,w:'第 8 句：透析無法取代腎臟所有功能，例如製造 erythropoietin，所以（so）貧血。',v:'erythropoietin 紅血球生成素；anemia 貧血；prolong 延長。',x:'A 與第 5 句矛盾（血球留在血液中）；so 表結果，要回頭找前面的原因句。'}],
+ v:[{w:'hemodialysis',p:'n.',z:'血液透析',x:'Hemodialysis removes waste products from the blood.'},{w:'semipermeable',p:'adj.',z:'半透性的'},{w:'diffuse',p:'v.',z:'擴散'},{w:'dialysate',p:'n.',z:'透析液'},{w:'gradient',p:'n.',z:'梯度'},{w:'excrete',p:'v.',z:'排泄、排出'},{w:'erythropoietin',p:'n.',z:'紅血球生成素'},{w:'prolong',p:'v.',z:'延長'},{w:'anemia',p:'n.',z:'貧血'},{w:'session',p:'n.',z:'（一次）治療、時段'}]},
+{id:'m-cmu115bio',k:'mcq',t:'仿中國115生物學（示範）',items:[
+ {id:'a1',s:'生物',c:'CH2',src:'仿照中國115(5)',q:'分泌型蛋白質在粗糙內質網完成初步 N-linked 醣基化後，接著進行醣鏈修飾並分類包裝、運往目的地的主要胞器是？',o:['溶體','高基氏體','過氧化酶體','平滑內質網'],a:1,e:'rER 負責起始 N-linked 醣基化與摺疊；高基氏體進一步修飾醣鏈並依訊號分選。易錯：起始在 rER，不是高基氏體。'},
+ {id:'a2',s:'生物',c:'CH3',src:'仿照中國115(9)',q:'阿斯匹靈使環氧化酶（COX）的絲胺酸殘基乙醯化而永久失去活性，此抑制方式屬於？',o:['競爭性抑制','非競爭性抑制','不可逆抑制（共價修飾）','回饋抑制'],a:2,e:'共價修飾使酵素永久失活＝不可逆抑制，需重新合成酵素才能恢復。易錯：競爭性抑制可被提高受質濃度逆轉，此例不行。'},
+ {id:'a3',s:'生物',c:'CH4',src:'仿照中國115(20)',q:'劇烈運動後，肌肉產生的乳酸經血液運至肝臟轉成葡萄糖，再回到肌肉利用，此循環稱為？',o:['克氏循環（TCA cycle）','科里循環（Cori cycle）','卡爾文循環','尿素循環'],a:1,e:'Cori cycle：肌肉乳酸→肝臟糖質新生→葡萄糖回肌肉，是跨器官循環，需消耗 ATP。'},
+ {id:'a4',s:'生物',c:'CH4',src:'仿照中國115(3)',q:'只進行循環式光磷酸化（僅 PSI 參與）的葉綠體，下列何者不會產生？',o:['ATP','NADPH','質子梯度','電子傳遞'],a:1,e:'循環式：電子由 PSI 回到電子傳遞鏈，只產生 ATP，不還原 NADP⁺，也不放出 O₂；NADPH 與 O₂ 是非循環式的產物。'},
+ {id:'a5',s:'生物',c:'CH5',src:'仿照中國115(12)',q:'DNA 受損時，p53 活化並誘導 p21 表現。p21 的直接作用是？',o:['活化 Cyclin–Cdk，使細胞進入 S 期','抑制 Cyclin–Cdk，使細胞停留在 G1','活化端粒酶','直接修復 DNA 雙股斷裂'],a:1,e:'p21 是 Cdk 抑制蛋白，使細胞停在 G1/S 檢查點，爭取修復時間。易錯：p53 是轉錄因子，不是修復酵素本身。'},
+ {id:'a6',s:'生物',c:'CH7',src:'仿照中國115(40)',q:'某 miRNA 與目標 mRNA 的 3′UTR 完全互補配對（如 siRNA），最可能的結果是？',o:['轉譯受抑制但 mRNA 完整保存','Argonaute 蛋白切割 mRNA 使其降解','促進該基因轉錄','在 mRNA 5′ 端加上帽子結構'],a:1,e:'完全互補 → AGO2 切割 mRNA；動物 miRNA 多為不完全互補 → 抑制轉譯並促進去腺苷酸化、緩慢降解（原題情境）。'},
+ {id:'a7',s:'生物',c:'CH7',src:'仿照中國115(23)',q:'多數癌細胞重新活化端粒酶，其意義最可能是？',o:['端粒持續縮短，加速老化','端粒得以維持，細胞可無限分裂而不進入複製性老化','DNA 修復機制喪失','細胞停留在 G0 期'],a:1,e:'端粒酶是含 RNA 模板的反轉錄酶，延長端粒，使細胞避開 Hayflick 極限。'},
+ {id:'a8',s:'生物',c:'CH7',src:'仿照中國115(30)',q:'lacI 基因突變使抑制子無法與 operator 結合。在高葡萄糖、無乳糖的環境下，lac 基因表現為？',o:['完全關閉','高量恆常表現','低量表現（缺乏 cAMP–CRP 正調控）','與野生型相同'],a:2,e:'抑制子失效 → 不受乳糖調控；但高葡萄糖使 cAMP 低、CRP 無法活化，故只有低量基礎表現。'},
+ {id:'a9',s:'生物',c:'CH7',src:'仿照中國115(28)',q:'SpCas9 切割目標 DNA 的必要條件為何？',o:['目標序列與 gRNA 互補，且 3′ 端緊鄰 PAM（5′-NGG-3′）','目標序列含 TATA box','gRNA 必須為 DNA','需要 DNA 聚合酶提供引子'],a:0,e:'gRNA（RNA）以互補配對定位，PAM 位在目標 DNA 上；Cas9 以 RuvC、HNH 兩區各切一股。'},
+ {id:'a10',s:'生物',c:'CH7',src:'仿照中國115(28)',q:'Cas9 造成雙股斷裂後，若細胞內沒有同源模板，最主要的修復途徑與結果是？',o:['HDR，精準插入新基因','NHEJ，常產生插入或刪除而造成基因剔除','鹼基切除修復，恢復原序列','複製後修復，產生新端粒'],a:1,e:'NHEJ 易出錯 → indel → 移碼 → knockout；HDR 需要同源模板且效率較低。'}]}];
+const allPacks=()=>[...BP,...S.packs];
+const KPS=[
+{id:'kp-crispr',s:'生物',c:'CH7',t:'CRISPR-Cas9 基因編輯技術',b:['來源：細菌／古菌抗噬菌體的適應性免疫；間隔序列（spacer）取自曾入侵的病毒 DNA。','組成：Cas9 核酸酶＋引導 RNA（crRNA＋tracrRNA，實驗常融合為 sgRNA）；gRNA 約 20 nt，以鹼基互補找到目標 DNA。','PAM：SpCas9 辨識目標序列 3′ 端緊鄰的 5′-NGG-3′；沒有 PAM 就不切（細菌自身 CRISPR 位點沒有 PAM，所以不會自我切割）。','切割：RuvC 與 HNH 兩個核酸酶區各切一股，形成雙股斷裂（DSB）。','修復：NHEJ 易出錯，造成插入／刪除（indel）→ 移碼 → 基因剔除；HDR 需要同源模板，可精準修改或插入（knock-in），效率較低。','衍生：dCas9（無切割活性）可做 CRISPRi／CRISPRa 調控表現；base editor、prime editor 不需雙股斷裂。','應用與風險：基因治療（鐮型血球疾病的 CRISPR 療法已獲核准）、離靶效應、嵌合現象、生殖細胞編輯的倫理。2020 諾貝爾化學獎：Doudna 與 Charpentier。','易錯：gRNA 是 RNA 不是 DNA；PAM 在目標 DNA 上不在 gRNA 上；Cas9 切 DNA（Cas13 切 RNA）；ZFN、TALEN 靠蛋白質辨識 DNA，CRISPR 靠 RNA–DNA 互補，設計較簡單。'],src:'整理自一般教科書內容。歷屆關聯：中國115(28) 的選項 (C) 提到 CRISPR（為錯誤敘述）。請對照講義補充。'},
+{id:'kp-mirna',s:'生物',c:'CH7',t:'miRNA 如何抑制基因表現',b:['miRNA 經 Dicer 加工，與 Argonaute 組成 RISC，以序列互補找目標 mRNA。','與 3′UTR「不完全互補」→ 抑制轉譯、促進去腺苷酸化與緩慢降解（mRNA 量只小幅下降、蛋白質大幅下降）。','「完全互補」（siRNA、植物 miRNA）→ Argonaute 切割 mRNA。','易錯：miRNA 作用在 mRNA（轉錄後），不是直接結合蛋白質，也不是主要抑制轉錄。'],src:'整理自中國115(40)'},
+{id:'kp-telo',s:'生物',c:'CH7',t:'端粒與端粒酶',b:['端粒：線性染色體末端的重複非編碼序列，緩衝末端複製問題造成的縮短。','端粒酶：含 RNA 模板的反轉錄酶，延長端粒；生殖細胞、幹細胞活性高，多數體細胞活性低（複製次數受限），多數癌細胞重新活化。','易錯：細菌染色體多為環狀，沒有端粒；端粒酶抑制劑不是抗生素。'],src:'整理自中國115(23)'},
+{id:'kp-lac',s:'生物',c:'CH7',t:'lac 操縱子與 cAMP–CRP',b:['負調控：無乳糖時抑制子（lacI 產物）結合 operator；異乳糖（allolactose）結合抑制子使其脫離。','正調控：葡萄糖低 → cAMP 高 → cAMP–CRP 結合啟動子上游，大幅增加轉錄；葡萄糖高時即使有乳糖也只低量表現（分解代謝產物抑制）。','高表現需兩個條件：有乳糖（抑制子解除）＋低葡萄糖（cAMP–CRP）。trp 操縱子是合成代謝，色胺酸多時被抑制。','易錯：CRP 突變 → lac 只低量表現；lacI 突變 → 恆常表現，但高葡萄糖時仍偏低。'],src:'整理自中國115(30)(31)'},
+{id:'kp-mrna',s:'生物',c:'CH7',t:'mRNA 疫苗',b:['體外轉錄的 mRNA 包在脂質奈米粒（LNP）中遞送，進入細胞質由核糖體轉譯抗原，誘發適應性免疫；不整合進宿主基因體。','關鍵突破：核苷修飾（如假尿苷）提高穩定性並降低先天免疫的過度活化（2023 諾貝爾生理醫學獎：Karikó 與 Weissman）。'],src:'整理自中國115(25)'}];
+const kpAll=()=>[...KPS,...S.kp];
+function kpCard(x){const own=!KPS.some(k=>k.id===x.id);return `<div class="box"><div class="sp"><b>${esc(x.t)}</b><span><button onclick="kpRev('${x.id}')">加入複習提醒</button>${own?` <button class="x" onclick="kpDel('${x.id}')">✕</button>`:''}</span></div>${(Array.isArray(x.b)?x.b:String(x.b).split('\n')).filter(Boolean).map(b=>`<div>• ${esc(b)}</div>`).join('')}${x.src?`<small>${esc(x.src)}</small>`:''}</div>`}
+function viewKP(){const L=fl(kpAll().map(x=>({...x,sub:x.s})));
+ const g=['普通化學','有機化學','生物'].map(s=>{const l=L.filter(x=>x.s===s);if(!l.length)return'';const ci=c=>{const i=CH[s].findIndex(y=>y[0].split(' ')[0]===c);return i<0?99:i},cn=c=>(CH[s].find(y=>y[0].split(' ')[0]===c)||[c])[0];
+  l.sort((a,b)=>ci(a.c)-ci(b.c));let last='';return `<h2>${s}</h2>`+l.map(x=>{const h=x.c!==last?(last=x.c,`<h3>${esc(cn(x.c))}</h3>`):'';return h+kpCard(x)}).join('')}).join('');
+ return `<p class="mu">依科目與章節整理的考題重點，可自行新增，並一鍵加入間隔複習。</p>`+(g||'<p class="mu">這個科目尚無重點。</p>')+`<div class="box"><b>新增考題重點</b>　<select id="ks" onchange="kpOpts()">${opts(['生物','有機化學','普通化學'])}</select> <select id="kc"></select><input id="kt" placeholder="標題，例如：PCR 原理" style="width:100%;margin:6px 0"><textarea id="kb" placeholder="內容（一行一個重點）" style="width:100%;height:90px"></textarea><br><button class="pb" onclick="kpAdd()">新增</button></div>`}
+function kpOpts(){const s=$('#ks');if(!s)return;$('#kc').innerHTML=CH[s.value].map(x=>`<option value="${x[0].split(' ')[0]}">${esc(x[0])}</option>`).join('')}
+function kpAdd(){const t=$('#kt').value.trim(),b=$('#kb').value.trim();if(!t||!b)return;S.kp.push({id:uid(),s:$('#ks').value,c:$('#kc').value,t,b});save();render()}
+function kpRev(id){const x=kpAll().find(k=>k.id===id);if(!x||S.reviews.some(r=>r.src===id))return;S.reviews.push({id:uid(),src:id,sub:x.s,title:'重點：'+x.t,stage:0,due:ds(addD(new Date(),INT[0]))});save();render()}
+function kpDel(id){S.kp=S.kp.filter(k=>k.id!==id);S.del=(S.del||[]).concat(id);rmRev(r=>r.src===id);save();render()}
+
+/* 仿考題練習 */
+let MQ={it:null,fb:null,all:false};
+function mqPool(){const o=[];allPacks().filter(p=>p.k==='mcq').forEach(p=>p.items.forEach(x=>o.push({...x,sub:x.s})));return fl(o)}
+function mqElig(){return mqPool().filter(x=>{if(MQ.all||!CH[x.s])return true;const c=S.cp[x.s]||{i:0,r:1},ix=CH[x.s].findIndex(y=>y[0].split(' ')[0]===x.c);return ix<0||c.r>1||ix<=c.i+1})}
+function mqHTML(){const L=mqElig(),hid=mqPool().length-L.length;
+ const top=`<label class="mu"><input type="checkbox" ${MQ.all?'checked':''} onchange="MQ.all=this.checked;MQ.it=null;MQ.fb=null;drawMQ()"> 顯示全部章節${hid>0&&!MQ.all?`（有 ${hid} 題因進度未到而隱藏）`:''}</label> <button onclick="packImp()">匯入題庫</button>`;
+ if(!L.length)return top+'<p class="mu">目前進度內沒有仿考題。可勾選「顯示全部章節」，或請我依你的進度與歷屆題再出一批。</p>';
+ if(!MQ.it||!L.some(x=>x.id===MQ.it.id))MQ.it=pk(L);
+ const it=MQ.it,f=MQ.fb;
+ return top+`<p><span class="tag" style="--c:#787774">${esc(it.src)}</span> ${tagH(it.s)} <small>${esc(it.c)}</small></p><p class="q">${esc(it.q)}</p>`+it.o.map((o,j)=>`<button class="opt" ${f?'disabled':''} onclick="mqAns(${j})">${'ABCD'[j]}. ${esc(o)}</button>`).join('')+
+ (f?`<div class="fb ${f.ok?'ok':'bad'}">${f.ok?'✓ 正確':'✗ 不正確，正解是 '+'ABCD'[it.a]}　${esc(it.e)}${f.ok?'':`<br>錯因：<select onchange="uc('${f.eid}',this.value)">${opts(CAUSES,'觀念不清')}</select>　已加入錯題與複習提醒`}</div><button class="pb" onclick="MQ.it=null;MQ.fb=null;drawMQ()">下一題</button>`:'')}
+const drawMQ=()=>{const e=$('#mq');if(e)e.innerHTML=mqHTML();render_dash()};
+function mqAns(j){const it=MQ.it,ok=j===it.a,eid=logAns(it.s,ok,(it.src+'：'+it.q).slice(0,90),'觀念不清');
+ if(!ok){const e=S.errors.find(x=>x.id===eid);if(e)e.note=it.e.slice(0,120);const r=S.reviews.find(x=>x.src===eid);if(r)r.title='錯題：'+it.src+' '+it.q.slice(0,30);save()}
+ MQ.fb={ok,eid};drawMQ()}
+
+/* 英文短文題組 */
+let RP={id:null,ans:[],ph:'a'};
+function rpHTML(){const L=allPacks().filter(p=>p.k==='read');if(!L.length)return '<p class="mu">尚無短文題組。</p><button onclick="packImp()">匯入短文題組</button>';
+ if(!RP.id||!L.some(x=>x.id===RP.id))RP={id:L[0].id,ans:[],ph:'a'};const p=L.find(x=>x.id===RP.id);
+ const sel=`<select onchange="RP={id:this.value,ans:[],ph:'a'};drawRP()">${L.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.t)}</option>`).join('')}</select> <button onclick="packImp()">匯入新短文題組</button>`;
+ if(RP.ph!=='r')return sel+`<h3>${esc(p.t)}</h3><p>${p.s.map(x=>esc(x.e)).join(' ')}</p>`+p.q.map((q,i)=>`<p><b>${i+1}. ${esc(q.q)}</b></p>`+q.o.map((o,j)=>`<label class="opt2"><input type="radio" name="q${i}" ${RP.ans[i]===j?'checked':''} onchange="RP.ans[${i}]=${j}"> ${'ABCD'[j]}. ${esc(o)}</label>`).join('')).join('')+`<p><button class="pb" onclick="rpSubmit()">送出答案，查看解析</button></p><small>先完成作答再看翻譯與解析；答錯的重點會自動排入間隔複習。</small>`;
+ const sc=p.q.filter((q,i)=>RP.ans[i]===q.a).length;
+ return sel+`<h3>${esc(p.t)}　<span class="due">${sc} / ${p.q.length}</span></h3><h4>① 逐句解析</h4>`+p.s.map((x,i)=>`<div class="row" style="display:block"><div>${i+1}. ${esc(x.e)}</div><div>${esc(x.z)}</div>${x.n?`<small>💡 ${esc(x.n)}</small>`:''}</div>`).join('')+
+ `<h4>② 題目翻譯與解析</h4>`+p.q.map((q,i)=>{const ok=RP.ans[i]===q.a,ev=RP.eids&&RP.eids[i];return `<div class="box"><b>${i+1}. ${esc(q.q)}</b><br><small>${esc(q.qz)}</small>`+q.o.map((o,j)=>`<div>${j===q.a?'✅':RP.ans[i]===j?'❌':'・'} ${'ABCD'[j]}. ${esc(o)} <small>${esc((q.oz||[])[j]||'')}</small></div>`).join('')+
+  `<div class="fb ${ok?'ok':'bad'}">${ok?'✓ 答對':'✗ 你的答案：'+(RP.ans[i]===undefined?'未作答':'ABCD'[RP.ans[i]])+'　正解：'+'ABCD'[q.a]}<br>📖 句意與正解理由：${esc(q.w)}<br>🔤 字義：${esc(q.v)}<br>⚠ 易錯點：${esc(q.x)}${ok||!ev?'':`<br>錯因：<select onchange="uc('${ev}',this.value)">${opts(CAUSES,'題意誤解')}</select>　已排入間隔複習`}</div></div>`}).join('')+
+ `<h4>③ 單字</h4><p>${(p.v||[]).map(v=>`<b>${esc(v.w)}</b> ${esc(v.z)}`).join('、')}</p><button onclick="vAddPack('${esc(p.id)}')">全部加入單字本</button> <button onclick="RP={id:'${esc(p.id)}',ans:[],ph:'a'};drawRP()">重做一次</button>`}
+const drawRP=()=>{const e=$('#rd');if(e)e.innerHTML=rpHTML();render_dash()};
+function rpSubmit(){const p=allPacks().find(x=>x.id===RP.id);RP.eids=[];
+ p.q.forEach((q,i)=>{const ok=RP.ans[i]===q.a,eid=logAns('英文',ok,`短文「${p.t}」第${i+1}題：${q.q}`,'題意誤解');
+  if(!ok){RP.eids[i]=eid;const e=S.errors.find(x=>x.id===eid);if(e)e.note='易錯：'+q.x;const r=S.reviews.find(x=>x.src===eid);if(r)r.title='英文錯題：'+(q.v||q.q).slice(0,40)}});
+ S.att[p.id]={date:today(),n:p.q.filter((q,i)=>RP.ans[i]===q.a).length,t:p.q.length};RP.ph='r';save();drawRP()}
+
+/* 單字本與 Anki */
+function vocabHTML(){return `<div><input id="vw" placeholder="單字" style="width:120px"> <input id="vp" placeholder="詞性" style="width:60px"> <input id="vz" placeholder="中文意思" style="width:150px"> <input id="vx" placeholder="例句（選填）" style="min-width:150px"> <button class="pb" onclick="vAdd()">加入</button></div><div class="sp"><small>${S.vocab.length} 個單字</small><button onclick="vAnki()">匯出 Anki 檔（.txt）</button></div>`+S.vocab.map(v=>`<div class="row"><b>${esc(v.w)}</b><small>${esc(v.p||'')}</small><span class="ti" style="flex:1">${esc(v.z)}${v.x?` <small>｜${esc(v.x)}</small>`:''}</span><button class="x" onclick="vDel('${v.id}')">✕</button></div>`).join('')}
+const drawVB=()=>{const e=$('#vb');if(e)e.innerHTML=vocabHTML()};
+function vAdd(){const w=$('#vw').value.trim(),z=$('#vz').value.trim();if(!w||!z)return;S.vocab.push({id:uid(),w,p:$('#vp').value.trim(),z,x:$('#vx').value.trim(),date:today()});save();drawVB()}
+function vDel(id){S.vocab=S.vocab.filter(v=>v.id!==id);S.del=(S.del||[]).concat(id);save();drawVB()}
+function vAddPack(pid){const p=allPacks().find(x=>x.id===pid),have=new Set(S.vocab.map(v=>v.w.toLowerCase()));(p.v||[]).forEach(v=>{if(!have.has(v.w.toLowerCase()))S.vocab.push({id:uid(),w:v.w,p:v.p||'',z:v.z,x:v.x||'',date:today()})});save();drawVB()}
+function dl(name,text){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+ const m=$('#md');m.hidden=false;m.innerHTML=`<div class="sp"><b>${esc(name)}</b><span><button class="pb" onclick="cp()">複製</button> <button onclick="$('#md').hidden=true">關閉</button></span></div><textarea id="ex" class="big" readonly>${esc(text)}</textarea><small>若瀏覽器沒有自動下載，請複製內容貼到記事本存成 ${esc(name)}；在 Anki 用「匯入檔案」匯入，欄位分隔符號選 Tab。</small>`;m.scrollIntoView()}
+function vAnki(){const c=s=>esc(String(s||'').replace(/[\t\r\n]+/g,' '));
+ dl('anki-vocab.txt','#separator:tab\n#html:true\n#tags column:3\n'+S.vocab.map(v=>[c(v.w),c((v.p?v.p+' ':'')+v.z)+(v.x?'<br><i>'+c(v.x)+'</i>':''),'後中醫::英文'].join('\t')).join('\n'))}
+
+/* 匯入題庫 */
+function packImp(){const m=$('#md');m.hidden=false;m.innerHTML=`<div class="sp"><b>匯入題庫／短文題組（JSON）</b><button onclick="$('#md').hidden=true">關閉</button></div><textarea id="px" class="big" placeholder="貼上題組 JSON"></textarea><p><button class="pb" onclick="packDo()">匯入</button></p><small>把英文短文，或「章節＋要仿照的歷屆題」交給 Claude，會得到可直接貼上的 JSON。相同 id 會被更新。</small><div id="pm" class="due"></div>`;m.scrollIntoView()}
+function packDo(){let d;try{d=JSON.parse($('#px').value)}catch(e){$('#pm').textContent='無法讀取：不是正確的 JSON。';return}
+ const a=Array.isArray(d)?d:d.packs||[d],ok=a.filter(p=>p&&p.id&&p.t&&((p.k==='read'&&Array.isArray(p.s)&&Array.isArray(p.q))||(p.k==='mcq'&&Array.isArray(p.items))));
+ if(!ok.length){$('#pm').textContent='格式不符：需要 id、t、k（read 或 mcq）與內容。';return}
+ ok.forEach(p=>{S.packs=S.packs.filter(x=>x.id!==p.id);S.packs.push(p)});save();$('#md').hidden=true;render()}
+
+/* ---------- 自動同步（GitHub Gist） ---------- */
+function syncCfg(){try{return JSON.parse(localStorage.getItem('tcm1sync'))||{}}catch(e){return{}}}
+function setSt(t){const e=$('#syn');if(e)e.textContent=t}
+function stamp(){const h=window._hc;if(!h)return;const t=Date.now();['tasks','errors','reviews'].forEach(k=>(S[k]||[]).forEach(x=>{const{mt,...r}=x,j=JSON.stringify(r);if(h[x.id]!==j){x.mt=t;h[x.id]=j}}))}
+function hcInit(){window._hc={};['tasks','errors','reviews'].forEach(k=>(S[k]||[]).forEach(x=>{const{mt,...r}=x;window._hc[x.id]=JSON.stringify(r)}))}
+function rmRev(f){const k=S.reviews.filter(f);S.del=(S.del||[]).concat(k.map(x=>x.id));S.reviews=S.reviews.filter(x=>!f(x))}
+function schedSync(){if(!syncCfg().token)return;clearTimeout(window._st);window._st=setTimeout(()=>doSync(),4000)}
+function mergeData(d){if(!d||!Array.isArray(d.tasks))return;const del=new Set([...(S.del||[]),...(d.del||[])]);S.del=[...del];
+ const mg=(a,b,pk)=>{const m=new Map(a.map(x=>[x.id,x]));(b||[]).forEach(y=>{const x=m.get(y.id),ty=y.mt||0,tx=x?x.mt||0:0;if(!x||ty>tx||(ty===tx&&pk&&pk(y,x)))m.set(y.id,y)});return[...m.values()].filter(x=>!del.has(x.id)&&!del.has(x.src))};
+ S.vocab=mg(S.vocab||[],d.vocab);S.packs=mg(S.packs||[],d.packs);S.kp=mg(S.kp||[],d.kp);
+ S.tasks=mg(S.tasks,d.tasks,(y,x)=>y.done&&!x.done);S.errors=mg(S.errors,d.errors);S.reviews=mg(S.reviews,d.reviews,(y,x)=>y.stage>x.stage);
+ const ks=new Set(S.sessions.map(x=>JSON.stringify(x)));S.sessions=S.sessions.concat((d.sessions||[]).filter(x=>!ks.has(JSON.stringify(x))));
+ Object.entries(d.stats||{}).forEach(([k,v])=>{const c=S.stats[k];if(!c||v.t>c.t)S.stats[k]=v});
+ Object.entries(d.cp||{}).forEach(([k,v])=>{const c=S.cp[k];if(!c||v.r>c.r||(v.r===c.r&&v.i>c.i))S.cp[k]=v});
+ if(!S.goal.min&&!S.goal.max&&d.goal)S.goal=d.goal;['seed1','seed2','seed3'].forEach(k=>{if(d[k])S[k]=1})}
+async function ghApi(p,t,m,b){const r=await fetch('https://api.github.com'+p,{method:m||'GET',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
+ if(!r.ok){const e=new Error(r.status===401?'Token 無效或已過期':r.status===403?'權限不足（請確認 token 有 gist 權限）':'HTTP '+r.status);e.status=r.status;throw e}return r.json()}
+async function doSync(manual,retry){const c=syncCfg();if(!c.token||window._sy)return;window._sy=1;
+ try{setSt('同步中…');let id=c.gist,remote='';
+  if(!id){for(let p=1;p<=3&&!id;p++){const l=await ghApi('/gists?per_page=100&page='+p,c.token);const g=l.find(x=>x.description==='tcm-study-sync');if(g)id=g.id;if(l.length<100)break}}
+  if(id){const g=await ghApi('/gists/'+id,c.token),f=g.files['tcm-study.json'];
+   if(f){remote=f.truncated?await(await fetch(f.raw_url)).text():f.content;const b4=JSON.stringify(S);mergeData(JSON.parse(remote));hcInit();
+    if(JSON.stringify(S)!==b4){try{localStorage.setItem('tcm1',JSON.stringify(S))}catch(e){}const a=document.activeElement;if(!a||!/INPUT|TEXTAREA|SELECT/.test(a.tagName))render()}}}
+  const body=JSON.stringify(S);
+  if(id){if(body!==remote)await ghApi('/gists/'+id,c.token,'PATCH',{files:{'tcm-study.json':{content:body}}})}
+  else{const g=await ghApi('/gists',c.token,'POST',{description:'tcm-study-sync',public:false,files:{'tcm-study.json':{content:body}}});id=g.id}
+  try{localStorage.setItem('tcm1sync',JSON.stringify({...c,gist:id}))}catch(e){}
+  setSt('☁ 已同步 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}));const m=$('#sm');if(m)m.textContent='同步成功 ✓'}
+ catch(e){if(e.status===404&&c.gist&&!retry){try{localStorage.setItem('tcm1sync',JSON.stringify({token:c.token}))}catch(_){}window._sy=0;return doSync(manual,1)}
+  const msg=e.status?e.message:'無法連線（同步只能在 GitHub Pages 版本使用）';setSt('同步失敗：'+msg);const m=$('#sm');if(m)m.textContent='同步失敗：'+msg}
+ window._sy=0}
+function synUI(){const c=syncCfg(),m=$('#md');m.hidden=false;
+ m.innerHTML=`<div class="sp"><b>☁ 自動同步（GitHub Gist）</b><button onclick="$('#md').hidden=true">關閉</button></div>
+ <ol><li>登入 GitHub → Settings → Developer settings → Personal access tokens → <b>Tokens (classic)</b> → Generate new token (classic)。</li><li>只勾選 <b>gist</b> 權限，產生後複製 token。</li><li>貼到下方按「啟用同步」。手機和電腦各做一次（需同一個 GitHub 帳號，token 可以共用）。</li></ol>
+ <input id="tk" type="password" placeholder="ghp_…" style="width:100%" value="${esc(c.token||'')}"><p><button class="pb" onclick="synOn()">啟用同步</button> <button onclick="doSync(true)">立即同步</button> <button onclick="synOff()">停用並清除 token</button></p>
+ <small>資料存在你 GitHub 帳號的一個私人 Gist（說明：tcm-study-sync）。Token 只保存在這台裝置的瀏覽器。打開網站、編輯後約 4 秒、回到頁面時都會自動同步。</small><div id="sm" class="due"></div>`;m.scrollIntoView()}
+function synOn(){const t=$('#tk').value.trim();if(!t)return;try{localStorage.setItem('tcm1sync',JSON.stringify({token:t}))}catch(e){}doSync(true)}
+function synOff(){try{localStorage.removeItem('tcm1sync')}catch(e){}setSt('');$('#md').hidden=true}
+
+/* ---------- 匯入備份 ---------- */
+function imp(){const m=$('#md');m.hidden=false;m.innerHTML=`<div class="sp"><b>匯入備份（JSON）</b><button onclick="$('#md').hidden=true">關閉</button></div><textarea id="ix" class="big" placeholder="貼上從另一台裝置「匯出備份」複製的內容"></textarea><p><button class="pb" onclick="doImp('merge')">合併到目前資料</button> <button onclick="doImp('replace')">覆蓋目前資料</button></p><small>合併：以任務、錯題、複習項目的編號去重，兩邊資料都保留（同一任務只要任一邊已完成就算完成；複習取較高階段）。覆蓋：以貼上的備份取代目前全部資料。</small><div id="im" class="due"></div>`;m.scrollIntoView()}
+function doImp(mode){let d;try{d=JSON.parse($('#ix').value)}catch(e){$('#im').textContent='無法讀取：請確認貼上的是完整的 JSON。';return}
+ if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.errors)){$('#im').textContent='格式不符：這不是本網站匯出的備份。';return}
+ if(mode==='replace')S=Object.assign({tasks:[],errors:[],reviews:[],stats:{},sessions:[],goal:{min:'',max:''},cp:{}},d);
+ else{const mg=(a,b,pk)=>{const m=new Map(a.map(x=>[x.id,x]));(b||[]).forEach(y=>{const x=m.get(y.id);if(!x||(pk&&pk(y,x)))m.set(y.id,y)});return[...m.values()]};
+  S.tasks=mg(S.tasks,d.tasks,(y,x)=>y.done&&!x.done);S.errors=mg(S.errors,d.errors);S.reviews=mg(S.reviews,d.reviews,(y,x)=>y.stage>x.stage);
+  const ks=new Set(S.sessions.map(x=>JSON.stringify(x)));S.sessions=S.sessions.concat((d.sessions||[]).filter(x=>!ks.has(JSON.stringify(x))));
+  Object.entries(d.stats||{}).forEach(([k,v])=>{const c=S.stats[k];if(!c||v.t>c.t)S.stats[k]=v});
+  Object.entries(d.cp||{}).forEach(([k,v])=>{const c=S.cp[k];if(!c||v.r>c.r||(v.r===c.r&&v.i>c.i))S.cp[k]=v});
+  if(!S.goal.min&&!S.goal.max&&d.goal)S.goal=d.goal;['seed1','seed2','seed3'].forEach(k=>{if(d[k])S[k]=1})}
+ save();$('#md').hidden=true;render()}
+
 /* ---------- 匯出 ---------- */
 function exp(k){let txt;
  if(k==='json')txt=JSON.stringify(S,null,1);
@@ -290,5 +444,5 @@ function exp(k){let txt;
   txt='日期,科目,題目/單元,錯因,備註,複習狀態\n'+fl(S.errors).map(e=>[e.date,e.sub,e.q,e.cause,e.note,rv(e.id)].map(q).join(',')).join('\n')}
  const m=$('#md');m.hidden=false;m.innerHTML=`<div class="sp"><b>匯出內容（${k.toUpperCase()}）</b><span><button class="pb" onclick="cp()">複製</button> <button onclick="$('#md').hidden=true">關閉</button></span></div><textarea id="ex" class="big" readonly>${esc(txt)}</textarea><small>複製後可貼到 Excel、Google 試算表或記事本保存。</small>`;m.scrollIntoView()}
 function cp(){const t=$('#ex');t.select();try{navigator.clipboard.writeText(t.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(_){}}}
-render();
+hcInit();render();doSync();document.addEventListener('visibilitychange',()=>{if(!document.hidden)doSync()});
 </script></body></html>
