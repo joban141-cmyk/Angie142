@@ -379,7 +379,8 @@ function vAnki(){const c=s=>esc(String(s||'').replace(/[\t\r\n]+/g,' '));
  dl('anki-vocab.txt','#separator:tab\n#html:true\n#tags column:3\n'+S.vocab.map(v=>[c(v.w),c((v.p?v.p+' ':'')+v.z)+(v.x?'<br><i>'+c(v.x)+'</i>':''),'後中醫::英文'].join('\t')).join('\n'))}
 
 /* 匯入題庫 */
-function packImp(){const m=$('#md');m.hidden=false;m.innerHTML=`<div class="sp"><b>匯入題庫／短文題組（JSON）</b><button onclick="$('#md').hidden=true">關閉</button></div><textarea id="px" class="big" placeholder="貼上題組 JSON"></textarea><p><button class="pb" onclick="packDo()">匯入</button></p><small>把英文短文，或「章節＋要仿照的歷屆題」交給 Claude，會得到可直接貼上的 JSON。相同 id 會被更新。</small><div id="pm" class="due"></div>`;m.scrollIntoView()}
+function packImp(){const m=$('#md');m.hidden=false;m.innerHTML=`<div class="sp"><b>匯入題庫／短文題組（JSON）</b><button onclick="$('#md').hidden=true">關閉</button></div><p><input type="file" accept=".json,application/json" onchange="packFile(this)"> <small>選擇題組檔案（.json），或在下方貼上內容</small></p><textarea id="px" class="big" placeholder="貼上題組 JSON"></textarea><p><button class="pb" onclick="packDo()">匯入</button></p><small>把英文短文，或「章節＋要仿照的歷屆題」交給 Claude，會得到可直接貼上的 JSON。相同 id 會被更新。</small><div id="pm" class="due"></div>`;m.scrollIntoView()}
+function packFile(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#px').value=r.result;packDo()};r.readAsText(f)}
 function packDo(){let d;try{d=JSON.parse($('#px').value)}catch(e){$('#pm').textContent='無法讀取：不是正確的 JSON。';return}
  const a=Array.isArray(d)?d:d.packs||[d],ok=a.filter(p=>p&&p.id&&p.t&&((p.k==='read'&&Array.isArray(p.s)&&Array.isArray(p.q))||(p.k==='mcq'&&Array.isArray(p.items))));
  if(!ok.length){$('#pm').textContent='格式不符：需要 id、t、k（read 或 mcq）與內容。';return}
