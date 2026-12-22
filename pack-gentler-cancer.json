@@ -1,0 +1,407 @@
+{
+ "packs": [
+  {
+   "id": "r-gentler-cancer",
+   "k": "read",
+   "t": "Researchers Study Gentler Cancer Treatments（VOA）",
+   "s": [
+    {
+     "e": "Reduced treatment for three kinds of cancer can make life easier for patients without hurting results, doctors reported recently at the world’s largest cancer conference.",
+     "z": "醫師最近在全球最大的癌症研討會上報告，三種癌症減少治療強度，能讓病人的生活更輕鬆，而且不影響治療結果。",
+     "n": "reduced＝減少的；without hurting results＝不損害結果；reported 後面接的是報告的內容。"
+    },
+    {
+     "e": "The findings are part of a long-term move toward studying whether doing less surgery, chemotherapy, or radiation can help patients live longer and feel better.",
+     "z": "這些發現是長期趨勢的一部分：研究減少手術、化療或放射線治療，是否能讓病人活得更久、感覺更好。",
+     "n": "whether 引導名詞子句，作 studying 的受詞；doing less 是動名詞片語當主詞。"
+    },
+    {
+     "e": "The latest studies involved ovarian and esophageal cancer and Hodgkin lymphoma.",
+     "z": "最新的研究涉及卵巢癌、食道癌和何杰金氏淋巴瘤。",
+     "n": "involve＝涉及；ovarian＝卵巢的；esophageal＝食道的。"
+    },
+    {
+     "e": "Thirty years ago, cancer research was about doing more, not less.",
+     "z": "三十年前，癌症研究的方向是「做更多」，而不是「做更少」。",
+     "n": "be about 這裡是「著重於」；與第 2 句的 doing less 形成對比。"
+    },
+    {
+     "e": "In one example, women with advanced breast cancer were pushed to the edge of death with large doses of chemotherapy and bone marrow transplants.",
+     "z": "舉一個例子：晚期乳癌的女性被施以大劑量化療和骨髓移植，幾乎被推到死亡邊緣。",
+     "n": "advanced＝晚期的；dose＝劑量；be pushed to the edge of death＝被逼到瀕死。"
+    },
+    {
+     "e": "The treatment did not work any better than chemotherapy and patients suffered.",
+     "z": "這種治療的效果並沒有比一般化療更好，病人還飽受痛苦。",
+     "n": "did not work any better than＝並沒有比…更有效；suffer＝受苦。這句是「過度治療沒有好處」的證據。"
+    },
+    {
+     "e": "Now, in an effort to improve cancer care, researchers are asking: “Do we need all that treatment that we have used in the past?”",
+     "z": "現在，為了改善癌症照護，研究人員正在問：「我們過去用的那些治療，真的全部都需要嗎？」",
+     "n": "in an effort to＝為了；that we have used in the past 是修飾 treatment 的關係子句。"
+    },
+    {
+     "e": "It is a question, “that should be asked over and over again,” said Dr. Tatjana Kolevska of the Kaiser Permanente National Cancer Excellence Program.",
+     "z": "Kaiser Permanente 國家癌症卓越計畫的 Tatjana Kolevska 醫師說，這是個「應該一再被提出的問題」。",
+     "n": "over and over again＝一再地；that 引導的子句修飾 a question，被引號切開，容易看不出來。"
+    },
+    {
+     "e": "Kolevska was not involved in the new research.",
+     "z": "Kolevska 沒有參與這項新研究。",
+     "n": "not involved in＝沒有參與；表示她是獨立的評論者。"
+    },
+    {
+     "e": "Often, doing less works because of improved drugs.",
+     "z": "減少治療常常有效，是因為藥物進步了。",
+     "n": "work＝有效；improved drugs 是「做更少」能成立的原因。"
+    },
+    {
+     "e": "Dr. William G. Nelson of Johns Hopkins School of Medicine was also not involved in the new research.",
+     "z": "約翰霍普金斯醫學院的 William G. Nelson 醫師同樣沒有參與這項新研究。",
+     "n": "also not involved＝同樣沒參與。"
+    },
+    {
+     "e": "He said, “The good news is that cancer treatment is not only becoming more effective, it’s becoming easier to tolerate and associated with less short-term and long-term complications.”",
+     "z": "他說：「好消息是，癌症治療不只變得更有效，也更容易承受，而且短期和長期併發症都比較少。」",
+     "n": "not only…, …＝不只…還…；tolerate＝忍受、耐受；be associated with＝與…有關；less 後面接 complications 屬口語用法（嚴格說是 fewer）。"
+    },
+    {
+     "e": "The term complications means to make a medical problem worse or to cause new medical problems to appear.",
+     "z": "「併發症」一詞是指讓醫療問題惡化，或造成新的醫療問題出現。",
+     "n": "這句是在解釋 complications。注意：這裡的 complication 不是「複雜」，而是醫學上的「併發症」。"
+    },
+    {
+     "e": "Studies showing the effects of reduced treatments were discussed recently at an American Society of Clinical Oncology conference in Chicago.",
+     "z": "展示減少治療效果的研究，最近在芝加哥舉行的美國臨床腫瘤學會研討會上被討論。",
+     "n": "showing… 是現在分詞片語修飾 Studies；oncology＝腫瘤學。"
+    },
+    {
+     "e": "Here are a few key points:",
+     "z": "以下是幾個重點：",
+     "n": "a few＝幾個（有一些，肯定）；與 few（幾乎沒有）不同。"
+    },
+    {
+     "e": "Ovarian cancer",
+     "z": "卵巢癌",
+     "n": "小標題：接下來三段分別是卵巢癌、食道癌、何杰金氏淋巴瘤。"
+    },
+    {
+     "e": "French researchers found that it is safe to avoid removing lymph nodes that appear healthy during surgery for advanced ovarian cancer.",
+     "z": "法國研究人員發現，晚期卵巢癌手術時，不切除看起來健康的淋巴結是安全的。",
+     "n": "it is safe to avoid removing…（it 是虛主詞）；appear healthy＝看起來健康；注意是「不切除」才安全。"
+    },
+    {
+     "e": "The study compared the results for 379 patients.",
+     "z": "這項研究比較了 379 位病人的結果。",
+     "n": "compare the results for…＝比較…的結果。"
+    },
+    {
+     "e": "Half had their lymph nodes removed and half did not.",
+     "z": "一半病人被切除淋巴結，另一半沒有。",
+     "n": "have + 受詞 + 過去分詞＝使…被…；half did not 後面省略 have their lymph nodes removed。"
+    },
+    {
+     "e": "After nine years, there was no difference in how long the patients lived.",
+     "z": "九年後，病人存活的時間長短沒有差別。",
+     "n": "no difference in＝在…方面沒有差異；how long the patients lived 是名詞子句。這是「減少治療不影響存活」的證據。"
+    },
+    {
+     "e": "Those with less-extreme surgery had fewer complications, such as the need for blood transfusions.",
+     "z": "接受較不激進手術的病人，併發症比較少，例如需要輸血的情況。",
+     "n": "those with＝具有…的人；less-extreme＝較不極端的；such as 後面是舉例；transfusion＝輸血。"
+    },
+    {
+     "e": "The research was financed by the National Institute of Cancer in France.",
+     "z": "這項研究由法國國家癌症研究所出資。",
+     "n": "be financed by＝由…出資；是政府機構，不是藥廠。"
+    },
+    {
+     "e": "Esophageal cancer",
+     "z": "食道癌",
+     "n": "小標題。"
+    },
+    {
+     "e": "A German study looked at 438 people with a kind of cancer of the esophagus that can be treated with surgery.",
+     "z": "德國的一項研究觀察了 438 位罹患一種可以手術治療的食道癌的病人。",
+     "n": "a kind of cancer of the esophagus that can be treated with surgery：that 修飾 cancer，不是修飾 esophagus。"
+    },
+    {
+     "e": "Half received a common treatment plan that included chemotherapy and surgery on the esophagus, the tube that carries food from the throat to the stomach.",
+     "z": "一半病人接受常見的治療方案，包含化療和食道手術；食道是把食物從喉嚨送到胃的管道。",
+     "n": "逗號後的 the tube… 是 esophagus 的同位語（補充說明）。"
+    },
+    {
+     "e": "Half got another treatment that includes radiation, too.",
+     "z": "另一半接受的治療還多了放射線治療。",
+     "n": "too＝也；表示「化療＋手術＋放射線」。"
+    },
+    {
+     "e": "Both techniques are considered standard.",
+     "z": "兩種方法都被視為標準治療。",
+     "n": "be considered＋形容詞＝被認為是…；standard＝標準的。"
+    },
+    {
+     "e": "Which one patients get can depends on where they get treatment.",
+     "z": "病人接受哪一種，可能取決於他們在哪裡接受治療。",
+     "n": "原文 can depends 是文法錯誤，應為 can depend；depend on＝取決於。考試不會這樣出，但閱讀時知道原意就好。"
+    },
+    {
+     "e": "After three years, 57 percent of those who got chemo and surgery were alive, compared to 51 percent of those who got chemo, surgery and radiation.",
+     "z": "三年後，接受化療加手術的人有 57% 還活著，而接受化療、手術加放射線的人則是 51%。",
+     "n": "compared to＝相較於；those who＝…的人；數字：57%（不含放射線）＞51%（含放射線）。"
+    },
+    {
+     "e": "The German Research Foundation financed the study.",
+     "z": "這項研究由德國研究基金會出資。",
+     "n": "主動語態；financed 是動詞過去式。"
+    },
+    {
+     "e": "Hodgkin lymphoma",
+     "z": "何杰金氏淋巴瘤",
+     "n": "小標題。"
+    },
+    {
+     "e": "A comparison of two chemotherapy treatments for advanced Hodgkin lymphoma found the gentler treatment was more effective for the blood cancer and caused fewer side effects.",
+     "z": "針對晚期何杰金氏淋巴瘤，比較兩種化療方案，發現較溫和的方案對這種血癌更有效，而且副作用更少。",
+     "n": "a comparison of… found…（主詞是比較，動詞 found）；gentler＝較溫和的；side effects＝副作用。"
+    },
+    {
+     "e": "After four years, the gentler chemo kept the disease in control in 94 percent of people, compared to 91 percent of those who had the more powerful treatment.",
+     "z": "四年後，較溫和的化療讓 94% 的人病情得到控制，而接受較強治療的人則為 91%。",
+     "n": "keep…in control＝讓…受到控制；94%＞91%；more powerful＝較強效的。"
+    },
+    {
+     "e": "The trial included 1,482 people in nine countries — Germany, Austria, Switzerland, the Netherlands, Denmark, Sweden, Norway, Australia and New Zealand.",
+     "z": "這項試驗納入九個國家共 1,482 人：德國、奧地利、瑞士、荷蘭、丹麥、瑞典、挪威、澳洲和紐西蘭。",
+     "n": "破折號後面是九個國家的列舉；trial＝臨床試驗。"
+    },
+    {
+     "e": "The study was financed by Takeda Oncology, the maker of one of the drugs used in the gentler chemo that was studied.",
+     "z": "這項研究由 Takeda Oncology 出資，該公司是較溫和化療所用藥物之一的製造商。",
+     "n": "the maker of… 是 Takeda Oncology 的同位語；that was studied 修飾 chemo。重點：出資者是藥廠，與前兩項研究不同。"
+    },
+    {
+     "e": "I’m John Russell.",
+     "z": "我是 John Russell。",
+     "n": "VOA 節目結尾慣用語。"
+    },
+    {
+     "e": "Carla K. Johnson reported on this story for the Associated Press.",
+     "z": "Carla K. Johnson 為美聯社報導了這則新聞。",
+     "n": "report on＝報導；for the Associated Press＝為美聯社。"
+    },
+    {
+     "e": "John Russell adapted it for VOA Learning English.",
+     "z": "John Russell 將它改寫給 VOA 英語學習節目。",
+     "n": "adapt A for B＝為 B 改寫 A；表示本文是簡化後的英文。"
+    }
+   ],
+   "q": [
+    {
+     "q": "What is the main idea of the article?",
+     "qz": "這篇文章的主旨是什麼？",
+     "o": [
+      "Cancer drugs are becoming more expensive every year.",
+      "Doctors have stopped treating three kinds of cancer.",
+      "Giving less treatment for some cancers can work as well or better, with fewer problems for patients.",
+      "Large doses of chemotherapy are now the best choice for advanced cancer."
+     ],
+     "oz": [
+      "癌症藥物每年變得更貴。",
+      "醫師已經停止治療三種癌症。",
+      "部分癌症減少治療強度，效果一樣好甚至更好，病人的問題也比較少。",
+      "大劑量化療現在是晚期癌症的最佳選擇。"
+     ],
+     "a": 2,
+     "w": "全文先說明三種癌症的減量治療不影響結果（第 1–3 句），再用乳癌的過去例子對比（第 4–6 句），最後分別舉出卵巢癌、食道癌、何杰金氏淋巴瘤的研究（第 16–35 句）。",
+     "v": "reduced＝減少的；gentler＝較溫和的；complication＝併發症。",
+     "x": "A 文中沒提藥價；B 是「減少」治療而不是「停止」治療；D 與第 4–6 句相反，大劑量化療並沒有比較好。主旨題要選能涵蓋三種癌症的選項。"
+    },
+    {
+     "q": "According to the French study, what happened when doctors did NOT remove lymph nodes that looked healthy?",
+     "qz": "根據法國的研究，醫師沒有切除看起來健康的淋巴結時，結果如何？",
+     "o": [
+      "Patients lived about as long and had fewer complications.",
+      "Patients lived longer but needed more blood transfusions.",
+      "Patients lived a shorter time but felt better.",
+      "Patients had the same complications as those who had the surgery."
+     ],
+     "oz": [
+      "病人存活時間差不多，而且併發症比較少。",
+      "病人活得更久，但需要更多輸血。",
+      "病人存活時間較短，但感覺比較好。",
+      "病人的併發症和接受切除的人一樣多。"
+     ],
+     "a": 0,
+     "w": "第 17、20、21 句：不切除是安全的；九年後存活時間沒有差別（第 20 句）；較不激進的手術併發症比較少，例如輸血（第 21 句）。",
+     "v": "lymph node＝淋巴結；transfusion＝輸血；no difference in＝沒有差異。",
+     "x": "B 說「活得更久」，但文中是沒有差別，而且減少輸血；C 說存活時間較短，與第 20 句不符；D 與第 21 句相反。題目有 NOT 要先看清楚是「沒有切除」的那一組。"
+    },
+    {
+     "q": "In the sentence “…it’s becoming easier to tolerate…” (sentence 12), the word “tolerate” is closest in meaning to:",
+     "qz": "第 12 句「…it’s becoming easier to tolerate…」中，tolerate 的意思最接近：",
+     "o": [
+      "prevent",
+      "afford",
+      "describe",
+      "put up with"
+     ],
+     "oz": [
+      "預防",
+      "負擔得起",
+      "描述",
+      "忍受、承受"
+     ],
+     "a": 3,
+     "w": "第 12 句：癌症治療更有效，而且 easier to tolerate、併發症更少，所以 tolerate＝病人比較能承受治療。",
+     "v": "tolerate＝忍受、耐受；put up with＝忍受；afford＝負擔得起。",
+     "x": "A 預防是 prevent，與「治療變得更容易…」不通；B afford 是花費方面的負擔，文中講的是身體承受；C 描述與句意無關。字義題要把選項代回原句檢查。"
+    },
+    {
+     "q": "What can be concluded from the German study on esophageal cancer?",
+     "qz": "關於德國的食道癌研究，下列哪一項敘述正確？",
+     "o": [
+      "Radiation treatment is not allowed in Germany.",
+      "Patients who got radiation lived much longer than the others.",
+      "Adding radiation did not give a higher three-year survival rate than chemotherapy and surgery alone.",
+      "Both groups had the same survival rate after three years."
+     ],
+     "oz": [
+      "德國不允許放射線治療。",
+      "接受放射線的病人活得比其他人久很多。",
+      "加上放射線治療後，三年存活率並沒有比單用化療加手術更高。",
+      "兩組在三年後的存活率相同。"
+     ],
+     "a": 2,
+     "w": "第 29 句：化療加手術的存活率為 57%，化療、手術加放射線為 51%，所以多加放射線並沒有提高存活率。",
+     "v": "radiation＝放射線；compared to＝相較於；survival rate＝存活率。",
+     "x": "A 文中說兩種都是標準治療（第 27 句）；B 與數字相反；D 57% 與 51% 不同。注意題目不是說放射線有害，而是「沒有比較高」。"
+    },
+    {
+     "q": "Which statement about the Hodgkin lymphoma study is true?",
+     "qz": "關於何杰金氏淋巴瘤的研究，下列哪一項敘述正確？",
+     "o": [
+      "It was paid for by the French government.",
+      "The gentler treatment controlled the disease in more patients than the stronger one.",
+      "It included only patients from Germany.",
+      "The stronger treatment caused fewer side effects."
+     ],
+     "oz": [
+      "由法國政府出資。",
+      "較溫和的治療讓病情得到控制的病人比較強的治療更多。",
+      "只納入德國的病人。",
+      "較強的治療副作用比較少。"
+     ],
+     "a": 1,
+     "w": "第 32–33 句：較溫和的化療對血癌更有效、副作用更少，四年後控制病情的比例 94% 高於 91%。",
+     "v": "gentler＝較溫和的；side effect＝副作用；trial＝試驗。",
+     "x": "A 法國國家癌症研究所出資的是卵巢癌研究（第 22 句）；C 試驗包含九個國家（第 34 句）；D 與第 32 句相反。這題的出資者是藥廠 Takeda Oncology（第 35 句）。"
+    }
+   ],
+   "v": [
+    {
+     "w": "ovarian",
+     "p": "adj.",
+     "z": "卵巢的",
+     "x": "ovarian cancer 卵巢癌"
+    },
+    {
+     "w": "esophageal",
+     "p": "adj.",
+     "z": "食道的",
+     "x": "esophageal cancer 食道癌"
+    },
+    {
+     "w": "esophagus",
+     "p": "n.",
+     "z": "食道",
+     "x": "the tube that carries food from the throat to the stomach"
+    },
+    {
+     "w": "Hodgkin lymphoma",
+     "p": "n.",
+     "z": "何杰金氏淋巴瘤",
+     "x": "a kind of blood cancer"
+    },
+    {
+     "w": "chemotherapy",
+     "p": "n.",
+     "z": "化學治療（化療）",
+     "x": "Often shortened to chemo."
+    },
+    {
+     "w": "radiation",
+     "p": "n.",
+     "z": "放射線、放射線治療",
+     "x": "chemo, surgery and radiation"
+    },
+    {
+     "w": "bone marrow",
+     "p": "n.",
+     "z": "骨髓",
+     "x": "bone marrow transplants"
+    },
+    {
+     "w": "transplant",
+     "p": "n.",
+     "z": "移植",
+     "x": "a bone marrow transplant"
+    },
+    {
+     "w": "lymph node",
+     "p": "n.",
+     "z": "淋巴結",
+     "x": "remove lymph nodes during surgery"
+    },
+    {
+     "w": "transfusion",
+     "p": "n.",
+     "z": "輸血",
+     "x": "the need for blood transfusions"
+    },
+    {
+     "w": "complication",
+     "p": "n.",
+     "z": "併發症",
+     "x": "fewer short-term and long-term complications"
+    },
+    {
+     "w": "tolerate",
+     "p": "v.",
+     "z": "忍受、耐受",
+     "x": "easier to tolerate"
+    },
+    {
+     "w": "advanced",
+     "p": "adj.",
+     "z": "晚期的",
+     "x": "advanced ovarian cancer"
+    },
+    {
+     "w": "finance",
+     "p": "v.",
+     "z": "出資、提供經費",
+     "x": "The study was financed by…"
+    },
+    {
+     "w": "side effect",
+     "p": "n.",
+     "z": "副作用",
+     "x": "caused fewer side effects"
+    },
+    {
+     "w": "gentle",
+     "p": "adj.",
+     "z": "溫和的",
+     "x": "the gentler chemo"
+    },
+    {
+     "w": "oncology",
+     "p": "n.",
+     "z": "腫瘤學",
+     "x": "American Society of Clinical Oncology"
+    }
+   ]
+  }
+ ]
+}
