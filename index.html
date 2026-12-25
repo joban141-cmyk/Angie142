@@ -1,9 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>後中醫入學考・讀書追蹤</title>
-<meta name="claude:search" content="繁體中文的後中醫入學考備考追蹤網站，Notion 風格。可勾選週計畫、艾賓豪斯複習提醒、錯題紀錄、普通化學限時計算練習、英文醫學短文閱讀與弱點分析。類似學習計畫與間隔複習工具。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--fg:#37352f;--mu:#787774;--bd:#e9e9e7;--hv:#f7f7f5;--ac:#2383e2;--ok:#e8f5ec;--bad:#fdecec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -35,6 +33,7 @@ button{cursor:pointer}button:hover{background:var(--hv)}
 .sp{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
 .tm{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .q{font-size:17px;margin:10px 0}.box{border:1px solid var(--bd);border-radius:6px;padding:12px 14px;margin:8px 0}
+.kpt{border-collapse:collapse;margin:8px 0;font-size:14px}.kpt th,.kpt td{border:1px solid var(--bd);padding:4px 9px;text-align:left}.kpt th{background:rgba(127,127,127,.12)}
 .fb{padding:8px 12px;border-radius:6px;margin:8px 0}.fb.ok{background:var(--ok)}.fb.bad{background:var(--bad)}
 .opt{display:block;width:100%;text-align:left;margin:4px 0}
 .due{color:#d44c47;font-weight:500}
@@ -95,7 +94,7 @@ function render(){
  $('#app').innerHTML=dash()+sunBar()+lateBar()+`<div class="tabs">${tabs.map(t=>`<button class="${U.tab===t[0]?'on':''}" onclick="U.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>
  <div class="chips">${['全部',...SUBJ].map(s=>`<button class="chip ${U.f===s?'on':''}" onclick="U.f='${s}';render()">${s}</button>`).join('')}</div>`+
  ({plan:viewPlan,today:viewToday,rev:viewRev,weak:viewWeak,ref:viewRef,kp:viewKP})[U.tab]();
- if(U.tab==='weak')drawErr();if(U.tab==='kp')kpOpts();
+ if(U.tab==='weak')drawErr();if(U.tab==='kp')kpPrev();
 }
 
 /* ---------- 本週計畫 ---------- */
@@ -129,8 +128,8 @@ function ut(id,k,v){const t=S.tasks.find(x=>x.id===id);t[k]=k==='min'?clamp(v):v
 function dt(id){S.tasks=S.tasks.filter(t=>t.id!==id);S.del=(S.del||[]).concat(id);rmRev(r=>r.src===id);save();render()}
 
 /* ---------- 紀錄答題與錯題 ---------- */
-function logAns(sub,ok,desc,cause){const st=S.stats[sub]||={r:0,t:0};st.t++;if(ok)st.r++;let id=null;
- if(!ok){id=uid();S.errors.push({id,date:today(),sub,q:desc,cause,note:''});
+function logAns(sub,ok,desc,cause,qd){const st=S.stats[sub]||={r:0,t:0};st.t++;if(ok)st.r++;let id=null;
+ if(!ok){id=uid();S.errors.push(Object.assign({id,date:today(),sub,q:desc,cause,note:''},qd?{qd}:{}));
   S.reviews.push({id:uid(),src:id,sub,title:'錯題：'+desc.slice(0,40),stage:0,due:ds(addD(nd(),INT[0]))})}
  save();return id}
 function uc(id,v){const e=S.errors.find(x=>x.id===id);if(e){e.cause=v;save()}}
@@ -165,7 +164,7 @@ function dStart(){const dur=Number($('#dd').value);D={st:'run',dur,n:0,ok:0,fb:n
 function tick(){const e=$('#tm');if(D.st!=='run'){clearInterval(T);return}const r=Math.max(0,Math.round((D.end-Date.now())/1000));
  if(e)e.textContent=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');if(r<=0)dEnd()}
 function dAns(){const v=parseFloat($('#ai').value);if(isNaN(v))return;const q=D.q,ok=Math.abs(v-q.a)<=Math.max(Math.abs(q.a)*0.02,0.01);
- D.n++;if(ok)D.ok++;const eid=logAns('普通化學',ok,`${q.q} → 正解 ${r1(q.a,3)} ${q.u}（你答 ${v}）`,'計算錯誤');D.fb={ok,sol:q.sol,eid};drawD()}
+ D.n++;if(ok)D.ok++;const eid=logAns('普通化學',ok,`${q.q} → 正解 ${r1(q.a,3)} ${q.u}（你答 ${v}）`,'計算錯誤',{k:'num',src:'普化計算',q:String(q.q),a:q.a,u:q.u||'',sol:String(q.sol||'')});D.fb={ok,sol:q.sol,eid};drawD()}
 function dNext(){D.q=pk(GEN)();D.fb=null;drawD()}
 function dEnd(){clearInterval(T);const min=Math.min(D.dur,Math.max(1,Math.round((Date.now()-D.t0)/60000)));
  S.sessions.push({date:today(),sub:'普通化學',min,t:Date.now()});const n=D.n,o=D.ok,d=D.dur;
@@ -185,19 +184,40 @@ function readHTML(){const p=PASS[R.p];
   (a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?'✓ 正確':'✗ 不正確'}　${q.e}${a.ok?'':`<br>錯因：<select onchange="uc('${a.eid}',this.value)">${opts(CAUSES,'題意誤解')}</select>`}</div>`:'')}).join('')}`}
 const drawR=()=>{const e=$('#rd');if(e)e.innerHTML=readHTML()};
 function rdA(qi,oi){const k=R.p+'-'+qi;if(R.ans[k])return;const p=PASS[R.p],q=p.qs[qi],ok=oi===q.a;
- R.ans[k]={ok,eid:logAns('英文',ok,`閱讀「${p.t}」：${q.q}`,'題意誤解')};drawR();render_dash()}
+ R.ans[k]={ok,eid:logAns('英文',ok,`閱讀「${p.t}」：${q.q}`,'題意誤解',{k:'mcq',src:p.t,q:q.q,o:q.o,a:q.a,e:q.e||''})};drawR();render_dash()}
 function render_dash(){const d=$('#app .cards');if(d){const t=document.createElement('div');t.innerHTML=dash();d.replaceWith(t.firstElementChild)}}
 
 /* ---------- 複習提醒 ---------- */
+let RV={fb:null};
+const qdOf=e=>{if(e.qd)return e.qd;
+ for(const p of allPacks()){
+  if(p.k==='mcq'){const it=(p.items||[]).find(i=>(i.src+'：'+i.q).slice(0,90)===e.q);if(it)return{k:'mcq',src:it.src,q:it.q,o:it.o,a:it.a,e:it.e||''}}
+  else if(p.k==='read'){const i=(p.q||[]).findIndex((q,i)=>`短文「${p.t}」第${i+1}題：${q.q}`===e.q);if(i>=0){const q=p.q[i];return{k:'mcq',src:p.t,pk:p.id,q:q.q,o:q.o,a:q.a,e:[q.w,q.x?'易錯：'+q.x:''].filter(Boolean).join('\n')}}}}
+ return null};
+const revQ=r=>{const e=S.errors.find(x=>x.id===r.src);return e?qdOf(e):null};
+const dotsH=r=>`<span class="dots">${INT.map((_,i)=>`<i class="${i<r.stage?'f':''}"></i>`).join('')}</span>`;
+function qBlock(r,qd){const pk=qd.pk?allPacks().find(p=>p.id===qd.pk):null;
+ const ctx=pk&&pk.s?`<details><summary class="mu">顯示短文原文</summary>${paraH(pk.s,x=>esc(x.e)).map(g=>`<p style="line-height:1.8">${g.join(' ')}</p>`).join('')}</details>`:'';
+ return `<div class="box">${tagH(r.sub)} <span class="tag" style="--c:#787774">${esc(qd.src||'原始考題')}</span> ${dotsH(r)} <small class="${r.due<today()?'due':''}">${r.due}</small>${ctx}<p class="q">${esc(qd.q)}</p>`+
+ (qd.k==='num'?`<input id="rn${r.id}" type="number" step="any" placeholder="答案" onkeydown="if(event.key==='Enter')rvNum('${r.id}')"> ${esc(qd.u||'')} <button class="pb" onclick="rvNum('${r.id}')">送出</button>`
+ :(qd.o||[]).map((o,j)=>`<button class="opt" onclick="rvAns('${r.id}',${j})">${'ABCD'[j]}. ${esc(o)}</button>`).join(''))+
+ `<div style="margin-top:6px"><button onclick="rvAns('${r.id}',-1)">忘了（看答案，從頭開始）</button></div></div>`}
+function fbBlock(){const f=RV.fb;if(!f)return'';const q=f.qd;
+ const corr=q.k==='num'?`正解 ${r1(q.a,3)} ${esc(q.u||'')}`:'正解 '+'ABCD'[q.a]+'. '+esc(q.o[q.a]);
+ return `<div class="fb ${f.ok?'ok':'bad'}"><b>${f.ok?'✓ 答對了':'✗ 答錯或忘記'}</b>　${esc(f.title)}<br>${esc(q.q)}<br>${corr}${f.j>=0&&!f.ok&&q.k!=='num'?`（你選 ${'ABCD'[f.j]}）`:''}${f.j>=0&&!f.ok&&q.k==='num'?`（你答 ${esc(f.j)}）`:''}${q.e?`<br>${esc(q.e).replace(/\n/g,'<br>')}`:''}${q.sol?`<br>${esc(q.sol)}`:''}<br><small>${esc(f.msg)}</small><br><button class="pb" onclick="RV.fb=null;render()">繼續</button></div>`}
 function viewRev(){const t=today(),l=fl(S.reviews).sort((a,b)=>a.due.localeCompare(b.due)),a=l.filter(r=>r.due<=t),b=l.filter(r=>r.due>t);
- const it=r=>`<div class="row">${tagH(r.sub)}<span class="ti" style="flex:1">${esc(r.title)}</span><span class="dots">${INT.map((_,i)=>`<i class="${i<r.stage?'f':''}"></i>`).join('')}</span>
+ const it=r=>`<div class="row">${tagH(r.sub)}<span class="ti" style="flex:1">${esc(r.title)}</span>${dotsH(r)}
  <small class="${r.due<t?'due':''}">${r.due}</small><button onclick="rv('${r.id}',1)">記得 ✓</button><button onclick="rv('${r.id}',0)">忘了 ↺</button></div>`;
- return `<p class="mu">艾賓豪斯間隔：完成任務或記錄錯題後，依序在第 ${INT.join('、')} 天複習；忘記則從頭開始。</p>
- <h2>今日與逾期（${a.length}）</h2>${a.map(it).join('')||'<p class="mu">目前沒有待複習項目 🎉</p>'}
+ const due=r=>{const q=revQ(r);return q?qBlock(r,q):it(r)};
+ return `<p class="mu">艾賓豪斯間隔：完成任務或記錄錯題後，依序在第 ${INT.join('、')} 天複習。錯題會直接出現原始考題：答對進入下一階段；答錯或忘記則從頭開始。沒有題目的項目（讀書任務、重點）維持「記得／忘了」。</p>${fbBlock()}
+ <h2>今日與逾期（${a.length}）</h2>${a.map(due).join('')||'<p class="mu">目前沒有待複習項目 🎉</p>'}
  <h2>即將到來（${b.length}）</h2>${b.map(it).join('')||'<p class="mu">無</p>'}`}
-function rv(id,ok){const r=S.reviews.find(x=>x.id===id);
- if(ok){r.stage++;if(r.stage>=INT.length)rmRev(x=>x.id===id);else r.due=ds(addD(nd(),INT[r.stage]))}
- else{r.stage=0;r.due=ds(addD(nd(),1))}save();render()}
+function rvApply(r,ok){if(ok){r.stage++;if(r.stage>=INT.length)rmRev(x=>x.id===r.id);else r.due=ds(addD(nd(),INT[r.stage]))}else{r.stage=0;r.due=ds(addD(nd(),1))}}
+function rv(id,ok){const r=S.reviews.find(x=>x.id===id);if(!r)return;rvApply(r,ok);save();render()}
+function rvDone(id,ok,j){const r=S.reviews.find(x=>x.id===id);if(!r)return;const qd=revQ(r);if(!qd)return;const fin=ok&&r.stage+1>=INT.length;rvApply(r,ok);
+ RV.fb={ok,j,qd,title:r.title,msg:ok?(fin?'已完成全部複習階段 🎉':`已完成 ${r.stage}/${INT.length} 次複習，下次 ${r.due}`):`從頭開始，明天（${r.due}）再練一次`};save();render()}
+function rvAns(id,j){const r=S.reviews.find(x=>x.id===id),q=r&&revQ(r);if(!q)return;rvDone(id,j>=0&&j===q.a,j)}
+function rvNum(id){const r=S.reviews.find(x=>x.id===id),q=r&&revQ(r),e=$('#rn'+id);if(!q||!e)return;const v=parseFloat(e.value);if(isNaN(v))return;rvDone(id,Math.abs(v-q.a)<=Math.max(Math.abs(q.a)*0.02,0.01),String(v))}
 
 /* ---------- 弱點分析 ---------- */
 const topCause=s=>{const c={};S.errors.filter(e=>e.sub===s).forEach(e=>c[e.cause]=(c[e.cause]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]};
@@ -238,6 +258,7 @@ const PH=[
 {n:'D 衝刺',s:'2028-01-10',e:'2028-03-12',wk:'第 57–65 週',f:'整份模擬考、錯題重做、清空複習提醒；最後兩週減量、調整作息',r:'依弱點分析調整',w:null}];
 const TIERS=[{m:32,n:'32 小時以下',h:'12–16 小時',t:840,d:'休假日排 2–3.5 小時整塊，做新進度和限時練習'},{m:40,n:'33–40 小時',h:'8–12 小時',t:540,d:'休假日 1.5–3 小時，新進度為主'},{m:48,n:'41–48 小時',h:'5–8 小時',t:390,d:'以普化計算和錯題為主，少碰新單元'},{m:999,n:'48 小時以上或連續夜班',h:'約 3–4 小時',t:210,d:'只做複習提醒和 15 分鐘小任務，不追進度'}];
 const LT={普通化學:'計算 5 題（限時）',英文:'單字＋短文小任務',生物:'筆記複習',國文:'國文：朗讀原文＋字詞整理',有機化學:'官能基複習'};
+const paraH=(a,fn)=>{const g=[];a.forEach((x,i)=>{if(!g.length||x.p)g.push([]);g[g.length-1].push(fn(x,i))});return g};
 const phaseOf=w=>w<PH[0].s?PH[0]:(PH.find(p=>w>=p.s&&w<=p.e)||PH[3]);
 const weakW=()=>{const cut=ds(addD(nd(),-14)),o={};SUBJ.forEach(s=>{const st=S.stats[s]||{r:0,t:0};o[s]=1+S.errors.filter(e=>e.sub===s&&e.date>=cut).length+(st.t?(1-st.r/st.t)*6:0)+(s==='普通化學'?4:0)});return o};
 S.cp||={};
@@ -345,17 +366,58 @@ const KPS=[
 {id:'kp-mrna',s:'生物',c:'CH7',t:'mRNA 疫苗',b:['體外轉錄的 mRNA 包在脂質奈米粒（LNP）中遞送，進入細胞質由核糖體轉譯抗原，誘發適應性免疫；不整合進宿主基因體。','關鍵突破：核苷修飾（如假尿苷）提高穩定性並降低先天免疫的過度活化（2023 諾貝爾生理醫學獎：Karikó 與 Weissman）。'],src:'整理自中國115(25)'}];
 const KC={國文:[['經史子集 - 詩經','經史子集 - 詩經'],['經史子集 - 易經','經史子集 - 易經'],['經史子集 - 左傳','經史子集 - 左傳'],['經史子集 - 禮記選','經史子集 - 禮記選'],['經史子集 - 史學選','經史子集 - 史學選'],['經史子集 - 漢書藝文志諸子略序','經史子集 - 漢書藝文志諸子略序'],['經史子集 - 管子牧民','經史子集 - 管子牧民'],['經史子集 - 莊子秋水篇','經史子集 - 莊子秋水篇'],['經史子集 - 養生主','經史子集 - 養生主'],['經史子集 - 定法','經史子集 - 定法'],['經史子集 - 天論','經史子集 - 天論'],['經史子集 - 西銘','經史子集 - 西銘'],['經史子集 - 楚辭','經史子集 - 楚辭'],['經史子集 - 歸去來辭','經史子集 - 歸去來辭'],['經史子集 - 秋聲賦','經史子集 - 秋聲賦'],['經史子集 - 樂府、古詩','經史子集 - 樂府、古詩'],['經史子集 - 近體詩選','經史子集 - 近體詩選'],['經史子集 - 詞選','經史子集 - 詞選'],['經史子集 - 曲選','經史子集 - 曲選'],['經史子集 - 雜記類古文','經史子集 - 雜記類古文'],['經史子集 - 其他重要古文','經史子集 - 其他重要古文'],['經史子集 - 重要醫古文','經史子集 - 重要醫古文'],['經史子集 - 應用文','經史子集 - 應用文'],['經史子集 - 各式題型彙整','經史子集 - 各式題型彙整'],['B2講義 - 人性論','B2講義 - 人性論'],['B2講義 - 勸學','B2講義 - 勸學'],['B3講義 - 指喻','B3講義 - 指喻'],['B3講義 - 奕喻','B3講義 - 奕喻'],['B3講義 - 師說','B3講義 - 師說'],['B4講義 - 岳陽樓記','B4講義 - 岳陽樓記'],['B4講義 - 醉翁亭記','B4講義 - 醉翁亭記'],['B4講義 - 項脊軒志','B4講義 - 項脊軒志'],['B4講義 - 黃州快哉亭記','B4講義 - 黃州快哉亭記'],['B4講義 - 黃岡新建小竹樓記','B4講義 - 黃岡新建小竹樓記'],['B5講義 - 嚴先生祠堂記','B5講義 - 嚴先生祠堂記'],['B5講義 - 病梅館記','B5講義 - 病梅館記'],['B5講義 - 始得西山宴遊記','B5講義 - 始得西山宴遊記'],['B5講義 - 鈷鉧潭西小丘記','B5講義 - 鈷鉧潭西小丘記'],['B5講義 - 西湖雜記','B5講義 - 西湖雜記'],['B5講義 - 諫院題名記','B5講義 - 諫院題名記'],['B5講義 - 超然臺記','B5講義 - 超然臺記'],['B6講義 - 遊褒禪山記','B6講義 - 遊褒禪山記'],['B7講義 - 臺灣通史','B7講義 - 臺灣通史'],['B7講義 - 諫逐客書','B7講義 - 諫逐客書'],['B7講義 - 韓非子','B7講義 - 韓非子'],['B7講義 - 郁離子','B7講義 - 郁離子'],['B8講義 - 諫太宗十思疏','B8講義 - 諫太宗十思疏'],['B8講義 - 出師表','B8講義 - 出師表'],['B8講義 - 陳情表','B8講義 - 陳情表'],['B8講義 - 桃花源記','B8講義 - 桃花源記'],['B8講義 - 蘭亭集序','B8講義 - 蘭亭集序'],['B8講義 - 春夜宴從弟桃花源序','B8講義 - 春夜宴從弟桃花源序'],['B9講義 - 鴻門宴','B9講義 - 鴻門宴'],['B9講義 - 馮諼客孟嘗君','B9講義 - 馮諼客孟嘗君'],['B9講義 - 縱囚論','B9講義 - 縱囚論'],['B9講義 - 留侯論','B9講義 - 留侯論'],['B10講義 - 前後赤壁賦','B10講義 - 前後赤壁賦'],['B11講義 - 訓儉示康','B11講義 - 訓儉示康'],['B11講義 - 琵琶行並序','B11講義 - 琵琶行並序'],['B11講義 - 典論論文','B11講義 - 典論論文'],['B12講義 - 六國論','B12講義 - 六國論'],['B12講義 - 與韓荊州書','B12講義 - 與韓荊州書'],['B12講義 - 與陳伯之書','B12講義 - 與陳伯之書'],['B12講義 - 明妃曲','B12講義 - 明妃曲'],['B14講義 - 左傳補充題目','B14講義 - 左傳補充題目'],['B16講義 - 大同與小康','B16講義 - 大同與小康'],['B18講義 - 綜合','B18講義 - 綜合'],['B19講義 - 詞、曲、樂府古詩','B19講義 - 詞、曲、樂府古詩'],['B20講義 - 重要成語','B20講義 - 重要成語'],['B21講義 - 文法、詞曲、公文','B21講義 - 文法、詞曲、公文'],['B21講義 - 種樹郭橐駝傳','B21講義 - 種樹郭橐駝傳'],['B21講義 - 兼愛','B21講義 - 兼愛'],['B21講義 - 現代文學作家','B21講義 - 現代文學作家'],['B21講義 - 重要中醫相關（五詠、中醫經典著作）','B21講義 - 重要中醫相關（五詠、中醫經典著作）'],['B21講義 - 重要唐詩選集','B21講義 - 重要唐詩選集'],['B22講義 - 修辭','B22講義 - 修辭'],['無講義 - 世說新語重要選集','無講義 - 世說新語重要選集'],['無講義 - 左忠毅公軼事','無講義 - 左忠毅公軼事'],['無講義 - 原才','無講義 - 原才'],['無講義 - 古者庖犧氏','無講義 - 古者庖犧氏']]};
 const kpCh=s=>KC[s]||CH[s].map(x=>[x[0].split(' ')[0],x[0]]);
-const kpAll=()=>[...KPS,...S.kp];
-function kpCard(x){const own=!KPS.some(k=>k.id===x.id);return `<div class="box"><div class="sp"><b>${esc(x.t)}</b><span><button onclick="kpRev('${x.id}')">加入複習提醒</button>${own?` <button class="x" onclick="kpDel('${x.id}')">✕</button>`:''}</span></div>${(Array.isArray(x.b)?x.b:String(x.b).split('\n')).filter(Boolean).map(b=>`<div>• ${esc(b)}</div>`).join('')}${x.src?`<small>${esc(x.src)}</small>`:''}</div>`}
-function viewKP(){const L=fl(kpAll().map(x=>({...x,sub:x.s})));
- const g=['普通化學','有機化學','生物','國文'].map(s=>{const l=L.filter(x=>x.s===s),full=s==='國文'&&(U.f==='全部'||U.f==='國文');if(!l.length&&!full)return'';const chs=kpCh(s),ci=c=>{const i=chs.findIndex(y=>y[0]===c);return i<0?99:i},cn=c=>(chs.find(y=>y[0]===c)||[c,c])[1];
-  if(full)return `<h2>${s}</h2><small class="mu">章節依講義：【經史子集 - XX】為主講義，【BX講義 - 文章名稱】為補充講義。點章節展開，可新增重點並加入複習。</small>`+chs.map(([k,n])=>{const it=l.filter(x=>x.c===k);return `<details ${it.length?'open':''}><summary><b>【${esc(n)}】</b> <small class="mu">${it.length?it.length+' 則':'尚無重點'}</small></summary>${it.map(kpCard).join('')}</details>`}).join('');
-  l.sort((a,b)=>ci(a.c)-ci(b.c));let last='';return `<h2>${s}</h2>`+l.map(x=>{const h=x.c!==last?(last=x.c,`<h3>${esc(cn(x.c))}</h3>`):'';return h+kpCard(x)}).join('')}).join('');
- return `<p class="mu">依科目與章節整理的考題重點，可自行新增，並一鍵加入間隔複習。</p>`+(g||'<p class="mu">這個科目尚無重點。</p>')+`<div class="box"><b>新增考題重點</b>　<select id="ks" onchange="kpOpts()">${opts(['生物','有機化學','普通化學','國文'])}</select> <select id="kc"></select><input id="kt" placeholder="標題，例如：PCR 原理" style="width:100%;margin:6px 0"><textarea id="kb" placeholder="內容（一行一個重點）" style="width:100%;height:90px"></textarea><br><button class="pb" onclick="kpAdd()">新增</button></div>`}
+const kpAll=()=>{const o=new Map(S.kp.map(x=>[x.id,x])),dl=new Set(S.del||[]);return[...KPS.filter(k=>!o.has(k.id)&&!dl.has(k.id)),...S.kp]};
+let KV={s:null,c:null,uf:null},KE=null,KIM={};
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\^\{(.+?)\}/g,'<sup>$1</sup>').replace(/_\{(.+?)\}/g,'<sub>$1</sub>');
+const imgSrc=(r,im)=>{r=String(r).trim();if(r.startsWith('img:'))return(im||{})[r.slice(4)]||'';return/^(https?:\/\/|data:image\/)/i.test(r)?r:''};
+function kpBody(x){const L=(Array.isArray(x.b)?x.b:String(x.b||'').split('\n')).map(s=>String(s));let h='',i=0;
+ while(i<L.length){const s=L[i].trim();
+  if(!s){i++;continue}
+  if(s.startsWith('|')){const rows=[];while(i<L.length&&L[i].trim().startsWith('|')){rows.push(L[i].trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));i++}
+   const hd=rows.length>1&&rows[1].every(c=>/^:?-{2,}:?$/.test(c));const body=hd?rows.slice(2):rows;
+   h+=`<div style="overflow-x:auto"><table class="kpt">${hd?`<thead><tr>${rows[0].map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead>`:''}<tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;continue}
+  const m=s.match(/^!\[(.*?)\]\((.+)\)$/);
+  if(m){const u=imgSrc(m[2],x.im);h+=u?`<figure style="margin:8px 0"><img src="${esc(u)}" alt="${esc(m[1])}" style="max-width:100%;border:1px solid var(--bd);border-radius:4px">${m[1]?`<figcaption><small class="mu">${esc(m[1])}</small></figcaption>`:''}</figure>`:`<div class="mu">（圖片遺失：${esc(m[1])}）</div>`;i++;continue}
+  if(s.startsWith('## ')){h+=`<h4 style="margin:10px 0 4px">${inl(s.slice(3))}</h4>`;i++;continue}
+  h+=`<div>${s.startsWith('• ')||s.startsWith('- ')?'• '+inl(s.slice(2)):'• '+inl(s)}</div>`;i++}
+ return h}
+function kpCard(x){if(KE===x.id)return kpForm(x);
+ return `<div class="box"><div class="sp"><b>${inl(x.t)}</b><span><button onclick="kpRev('${x.id}')">加入複習提醒</button> <button onclick="kpEdit('${x.id}')">編輯</button> <button class="x" onclick="kpDel('${x.id}')">✕</button></span></div>${kpBody(x)}${x.src?`<small>${esc(x.src)}</small>`:''}</div>`}
+function kpForm(x){const s=x?x.s:KV.s,c=x?x.c:KV.c,txt=x?(Array.isArray(x.b)?x.b.join('\n'):String(x.b||'')):'';
+ if(x)KIM={...(x.im||{})};else if(!KE)KIM={};
+ return `<div class="box"><b>${x?'編輯考題重點':'新增考題重點'}</b>　<select id="ks" onchange="kpOpts()">${opts(['生物','有機化學','普通化學','國文'],s)}</select> <select id="kc">${kpCh(s).map(y=>`<option value="${esc(y[0])}" ${y[0]===c?'selected':''}>${esc(y[1])}</option>`).join('')}</select>
+ <input id="kt" placeholder="標題，例如：PCR 原理" value="${esc(x?x.t:'')}" style="width:100%;margin:6px 0">
+ <div style="margin:4px 0"><button onclick="kpTpl('table')">插入表格</button> <label class="chip" style="cursor:pointer">插入圖片<input type="file" accept="image/*" style="display:none" onchange="kpImg(this)"></label> <button onclick="kpTpl('h')">小標題</button> <small class="mu">一行一個重點；<code>|欄1|欄2|</code> 為表格；<code>**粗體**</code>、<code>H_{2}O</code>、<code>Fe^{3+}</code></small></div>
+ <textarea id="kb" oninput="kpPrev()" placeholder="內容（一行一個重點）" style="width:100%;height:150px">${esc(txt)}</textarea>
+ <input id="ksrc" placeholder="出處（選填）" value="${esc(x?x.src||'':'')}" style="width:100%;margin:6px 0">
+ <details open><summary class="mu">預覽</summary><div id="kpv"></div></details>
+ <button class="pb" onclick="kpSave(${x?`'${x.id}'`:'null'})">${x?'儲存修改':'新增'}</button> ${x?`<button onclick="KE=null;render()">取消</button>`:''}</div>`}
+function kpTxt(){return{b:$('#kb').value}}
+function kpPrev(){const e=$('#kpv');if(!e)return;e.innerHTML=kpBody({b:$('#kb').value.split('\n'),im:KIM})||'<small class="mu">（空白）</small>'}
+function kpTpl(k){const a=$('#kb');if(!a)return;const ins=k==='table'?'\n|欄位一|欄位二|欄位三|\n|---|---|---|\n|內容|內容|內容|\n':'\n## 小標題\n';a.setRangeText(ins,a.selectionStart,a.selectionEnd,'end');kpPrev();a.focus()}
+function kpImg(inp){const fl_=inp.files&&inp.files[0];if(!fl_)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const W=900,k=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+  const id='i'+uid().slice(-6);KIM[id]=c.toDataURL('image/jpeg',.72);const a=$('#kb'),alt=(fl_.name||'圖').replace(/\.[^.]+$/,'').replace(/[\[\]()]/g,'');a.setRangeText(`\n![${alt}](img:${id})\n`,a.selectionStart,a.selectionEnd,'end');kpPrev()};im.src=rd.result};rd.readAsDataURL(fl_);inp.value=''}
 function kpOpts(){const s=$('#ks');if(!s)return;$('#kc').innerHTML=kpCh(s.value).map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('')}
-function kpAdd(){const t=$('#kt').value.trim(),b=$('#kb').value.trim();if(!t||!b)return;S.kp.push({id:uid(),s:$('#ks').value,c:$('#kc').value,t,b});save();render()}
+function kpEdit(id){KE=id;render()}
+function kpSave(id){const t=$('#kt').value.trim(),b=$('#kb').value.trim();if(!t||!b)return;const o={s:$('#ks').value,c:$('#kc').value,t,b,src:$('#ksrc').value.trim()};
+ const im={};(b.match(/img:[A-Za-z0-9]+/g)||[]).forEach(r=>{const k=r.slice(4);if(KIM[k])im[k]=KIM[k]});if(Object.keys(im).length)o.im=im;
+ if(id){S.kp=S.kp.filter(k=>k.id!==id);S.kp.push({id,...o})}else S.kp.push({id:uid(),...o});
+ KV.s=o.s;KV.c=o.c;KE=null;KIM={};save();render()}
+function viewKP(){const SB=['普通化學','有機化學','生物','國文'],all=kpAll();
+ if(KV.uf!==U.f){KV.uf=U.f;if(SB.includes(U.f))KV.s=U.f}
+ if(!KV.s)KV.s='生物';
+ let chs=kpCh(KV.s).slice();const known=new Set(chs.map(y=>y[0])),orph=[...new Set(all.filter(x=>x.s===KV.s&&!known.has(x.c)).map(x=>x.c))];orph.forEach(c=>chs.push([c,c]));
+ const cnt=c=>all.filter(x=>x.s===KV.s&&x.c===c).length;
+ if(!KV.c||!chs.some(y=>y[0]===KV.c))KV.c=(chs.find(y=>cnt(y[0]))||chs[0])[0];
+ const ci=chs.findIndex(y=>y[0]===KV.c),cur=chs[ci],cards=all.filter(x=>x.s===KV.s&&x.c===KV.c);
+ return `<p class="mu">先選科別，再選章節；一次只顯示一個章節。每則重點可編輯，內容可用表格與圖片。</p>
+ <div class="chips">${SB.map(s=>`<button class="chip ${s===KV.s?'on':''}" onclick="KV.s='${s}';KV.c=null;KE=null;render()">${s}（${all.filter(x=>x.s===s).length}）</button>`).join('')}</div>
+ <div class="sp"><span><button onclick="kpGo(-1)" ${ci<=0?'disabled':''}>◀</button> <select onchange="KV.c=this.value;KE=null;render()">${chs.map(y=>`<option value="${esc(y[0])}" ${y[0]===KV.c?'selected':''}>${esc(y[1])}（${cnt(y[0])} 則）</option>`).join('')}</select> <button onclick="kpGo(1)" ${ci>=chs.length-1?'disabled':''}>▶</button></span><small class="mu">${ci+1} / ${chs.length}</small></div>
+ <h2>【${esc(cur[1])}】</h2>${cards.map(kpCard).join('')||'<p class="mu">這個章節尚無重點，可在下方新增。</p>'}
+ ${KE&&cards.some(x=>x.id===KE)?'':KE?'':`<details ${cards.length?'':'open'}><summary><b>＋ 新增考題重點</b>（${esc(cur[1])}）</summary>${kpForm(null)}</details>`}`}
+function kpGo(d){const chs=kpCh(KV.s),i=chs.findIndex(y=>y[0]===KV.c)+d;if(i>=0&&i<chs.length){KV.c=chs[i][0];KE=null;render()}}
 function kpRev(id){const x=kpAll().find(k=>k.id===id);if(!x||S.reviews.some(r=>r.src===id))return;S.reviews.push({id:uid(),src:id,sub:x.s,title:'重點：'+x.t,stage:0,due:ds(addD(nd(),INT[0]))});save();render()}
-function kpDel(id){S.kp=S.kp.filter(k=>k.id!==id);S.del=(S.del||[]).concat(id);rmRev(r=>r.src===id);save();render()}
+function kpDel(id){if(!confirm('刪除這則考題重點？'))return;S.kp=S.kp.filter(k=>k.id!==id);S.del=(S.del||[]).concat(id);rmRev(r=>r.src===id);save();render()}
 
 /* 仿考題練習 */
 let MQ={it:null,fb:null,all:false};
@@ -369,7 +431,7 @@ function mqHTML(){const L=mqElig(),hid=mqPool().length-L.length;
  return top+`<p><span class="tag" style="--c:#787774">${esc(it.src)}</span> ${tagH(it.s)} <small>${esc(it.c)}</small></p><p class="q">${esc(it.q)}</p>`+it.o.map((o,j)=>`<button class="opt" ${f?'disabled':''} onclick="mqAns(${j})">${'ABCD'[j]}. ${esc(o)}</button>`).join('')+
  (f?`<div class="fb ${f.ok?'ok':'bad'}">${f.ok?'✓ 正確':'✗ 不正確，正解是 '+'ABCD'[it.a]}　${esc(it.e)}${f.ok?'':`<br>錯因：<select onchange="uc('${f.eid}',this.value)">${opts(CAUSES,'觀念不清')}</select>　已加入錯題與複習提醒`}</div><button class="pb" onclick="MQ.it=null;MQ.fb=null;drawMQ()">下一題</button>`:'')}
 const drawMQ=()=>{const e=$('#mq');if(e)e.innerHTML=mqHTML();render_dash()};
-function mqAns(j){const it=MQ.it,ok=j===it.a,eid=logAns(it.s,ok,(it.src+'：'+it.q).slice(0,90),'觀念不清');
+function mqAns(j){const it=MQ.it,ok=j===it.a,eid=logAns(it.s,ok,(it.src+'：'+it.q).slice(0,90),'觀念不清',{k:'mcq',src:it.src,q:it.q,o:it.o,a:it.a,e:it.e||''});
  if(!ok){const e=S.errors.find(x=>x.id===eid);if(e)e.note=it.e.slice(0,120);const r=S.reviews.find(x=>x.src===eid);if(r)r.title='錯題：'+it.src+' '+it.q.slice(0,30);save()}
  MQ.fb={ok,eid};drawMQ()}
 
@@ -378,15 +440,15 @@ let RP={id:null,ans:[],ph:'a'};
 function rpHTML(){const L=allPacks().filter(p=>p.k==='read');if(!L.length)return '<p class="mu">尚無短文題組。</p><button onclick="packImp()">匯入短文題組</button>';
  if(!RP.id||!L.some(x=>x.id===RP.id))RP={id:L[0].id,ans:[],ph:'a'};const p=L.find(x=>x.id===RP.id);
  const sel=`<select onchange="RP={id:this.value,ans:[],ph:'a'};drawRP()">${L.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.t)}</option>`).join('')}</select> <button onclick="packImp()">匯入新短文題組</button>`;
- if(RP.ph!=='r')return sel+`<h3>${esc(p.t)}</h3><p>${p.s.map(x=>esc(x.e)).join(' ')}</p>`+p.q.map((q,i)=>`<p><b>${i+1}. ${esc(q.q)}</b></p>`+q.o.map((o,j)=>`<label class="opt2"><input type="radio" name="q${i}" ${RP.ans[i]===j?'checked':''} onchange="RP.ans[${i}]=${j}"> ${'ABCD'[j]}. ${esc(o)}</label>`).join('')).join('')+`<p><button class="pb" onclick="rpSubmit()">送出答案，查看解析</button></p><small>先完成作答再看翻譯與解析；答錯的重點會自動排入間隔複習。</small>`;
+ if(RP.ph!=='r')return sel+`<h3>${esc(p.t)}</h3>${paraH(p.s,x=>esc(x.e)).map(g=>`<p style="line-height:1.9;margin:0 0 14px">${g.join(' ')}</p>`).join('')}`+p.q.map((q,i)=>`<p><b>${i+1}. ${esc(q.q)}</b></p>`+q.o.map((o,j)=>`<label class="opt2"><input type="radio" name="q${i}" ${RP.ans[i]===j?'checked':''} onchange="RP.ans[${i}]=${j}"> ${'ABCD'[j]}. ${esc(o)}</label>`).join('')).join('')+`<p><button class="pb" onclick="rpSubmit()">送出答案，查看解析</button></p><small>先完成作答再看翻譯與解析；答錯的重點會自動排入間隔複習。</small>`;
  const sc=p.q.filter((q,i)=>RP.ans[i]===q.a).length;
- return sel+`<h3>${esc(p.t)}　<span class="due">${sc} / ${p.q.length}</span></h3><h4>① 逐句解析</h4>`+p.s.map((x,i)=>`<div class="row" style="display:block"><div>${i+1}. ${esc(x.e)}</div><div>${esc(x.z)}</div>${x.n?`<small>💡 ${esc(x.n)}</small>`:''}</div>`).join('')+
+ return sel+`<h3>${esc(p.t)}　<span class="due">${sc} / ${p.q.length}</span></h3><h4>① 逐句解析</h4>`+p.s.map((x,i)=>`${x.p&&i?'<hr style="border:0;border-top:2px dashed #ddd;margin:14px 0">':''}<div class="row" style="display:block"><div>${i+1}. ${esc(x.e)}</div><div>${esc(x.z)}</div>${x.n?`<small>💡 ${esc(x.n)}</small>`:''}</div>`).join('')+
  `<h4>② 題目翻譯與解析</h4>`+p.q.map((q,i)=>{const ok=RP.ans[i]===q.a,ev=RP.eids&&RP.eids[i];return `<div class="box"><b>${i+1}. ${esc(q.q)}</b><br><small>${esc(q.qz)}</small>`+q.o.map((o,j)=>`<div>${j===q.a?'✅':RP.ans[i]===j?'❌':'・'} ${'ABCD'[j]}. ${esc(o)} <small>${esc((q.oz||[])[j]||'')}</small></div>`).join('')+
   `<div class="fb ${ok?'ok':'bad'}">${ok?'✓ 答對':'✗ 你的答案：'+(RP.ans[i]===undefined?'未作答':'ABCD'[RP.ans[i]])+'　正解：'+'ABCD'[q.a]}<br>📖 句意與正解理由：${esc(q.w)}<br>🔤 字義：${esc(q.v)}<br>⚠ 易錯點：${esc(q.x)}${ok||!ev?'':`<br>錯因：<select onchange="uc('${ev}',this.value)">${opts(CAUSES,'題意誤解')}</select>　已排入間隔複習`}</div></div>`}).join('')+
  `<h4>③ 單字</h4><p>${(p.v||[]).map(v=>`<b>${esc(v.w)}</b> ${esc(v.z)}`).join('、')}</p><button onclick="vAddPack('${esc(p.id)}')">全部加入單字本</button> <button onclick="RP={id:'${esc(p.id)}',ans:[],ph:'a'};drawRP()">重做一次</button>`}
 const drawRP=()=>{const e=$('#rd');if(e)e.innerHTML=rpHTML();render_dash()};
 function rpSubmit(){const p=allPacks().find(x=>x.id===RP.id);RP.eids=[];
- p.q.forEach((q,i)=>{const ok=RP.ans[i]===q.a,eid=logAns('英文',ok,`短文「${p.t}」第${i+1}題：${q.q}`,'題意誤解');
+ p.q.forEach((q,i)=>{const ok=RP.ans[i]===q.a,eid=logAns('英文',ok,`短文「${p.t}」第${i+1}題：${q.q}`,'題意誤解',{k:'mcq',src:p.t,pk:p.id,q:q.q,o:q.o,a:q.a,e:[q.w,q.x?'易錯：'+q.x:''].filter(Boolean).join('\n')});
   if(!ok){RP.eids[i]=eid;const e=S.errors.find(x=>x.id===eid);if(e)e.note='易錯：'+q.x;const r=S.reviews.find(x=>x.src===eid);if(r)r.title='英文錯題：'+(q.v||q.q).slice(0,40)}});
  S.att[p.id]={date:today(),n:p.q.filter((q,i)=>RP.ans[i]===q.a).length,t:p.q.length};RP.ph='r';save();drawRP()}
 
@@ -412,8 +474,8 @@ function packDo(){let d;try{d=JSON.parse($('#px').value)}catch(e){$('#pm').textC
 /* ---------- 自動同步（GitHub Gist） ---------- */
 function syncCfg(){try{return JSON.parse(localStorage.getItem('tcm1sync'))||{}}catch(e){return{}}}
 function setSt(t){const e=$('#syn');if(e)e.textContent=t}
-function stamp(){const h=window._hc;if(!h)return;const t=Date.now();['tasks','errors','reviews'].forEach(k=>(S[k]||[]).forEach(x=>{const{mt,...r}=x,j=JSON.stringify(r);if(h[x.id]!==j){x.mt=t;h[x.id]=j}}))}
-function hcInit(){window._hc={};['tasks','errors','reviews'].forEach(k=>(S[k]||[]).forEach(x=>{const{mt,...r}=x;window._hc[x.id]=JSON.stringify(r)}))}
+function stamp(){const h=window._hc;if(!h)return;const t=Date.now();['tasks','errors','reviews','kp'].forEach(k=>(S[k]||[]).forEach(x=>{const{mt,...r}=x,j=JSON.stringify(r);if(h[x.id]!==j){x.mt=t;h[x.id]=j}}))}
+function hcInit(){window._hc={};['tasks','errors','reviews','kp'].forEach(k=>(S[k]||[]).forEach(x=>{const{mt,...r}=x;window._hc[x.id]=JSON.stringify(r)}))}
 function rmRev(f){const k=S.reviews.filter(f);S.del=(S.del||[]).concat(k.map(x=>x.id));S.reviews=S.reviews.filter(x=>!f(x))}
 function schedSync(){if(!syncCfg().token)return;clearTimeout(window._st);window._st=setTimeout(()=>doSync(),4000)}
 function mergeData(d){if(!d||!Array.isArray(d.tasks))return;const del=new Set([...(S.del||[]),...(d.del||[])]);S.del=[...del];
@@ -470,5 +532,3 @@ function exp(k){let txt;
 function cp(){const t=$('#ex');t.select();try{navigator.clipboard.writeText(t.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(_){}}}
 hcInit();render();doSync();document.addEventListener('visibilitychange',()=>{if(!document.hidden)doSync()});
 </script></body></html>
-
-</body></html>
