@@ -1,0 +1,678 @@
+{
+ "packs": [
+  {
+   "id": "r-care-worker",
+   "k": "read",
+   "t": "Despite Demand, No Takers for Care-worker Jobs（VOA）",
+   "s": [
+    {
+     "e": "From VOA Learning English, this is the Health & Lifestyle report.",
+     "z": "來自 VOA 英語學習節目，這裡是《健康與生活》報導。",
+     "n": "VOA 節目固定的開場語。"
+    },
+    {
+     "e": "The hardest part of Culix Wibonele’s first job in long-term care was not getting hurt.",
+     "z": "Culix Wibonele 在長期照護的第一份工作中，最困難的部分是別讓自己受傷。",
+     "n": "not getting hurt 是動名詞片語當補語；「最難的是避免受傷」暗示這份工作風險很高。",
+     "p": 1
+    },
+    {
+     "e": "Wibonele is from Kenya.",
+     "z": "Wibonele 來自肯亞。",
+     "n": "",
+     "p": 1
+    },
+    {
+     "e": "In 2014, she worked as a certified nursing assistant (or, CNA) in Atlanta, Georgia.",
+     "z": "2014 年，她在喬治亞州的亞特蘭大擔任認證護理助理（簡稱 CNA）。",
+     "n": "certified nursing assistant＝認證護理助理（類似台灣的照顧服務員）；(or, CNA) 是縮寫的說明。"
+    },
+    {
+     "e": "She went to the homes of mostly older clients and helped them with everything from bathing to cooking.",
+     "z": "她到多半是年長客戶的家中，協助他們處理從洗澡到煮飯的各種事情。",
+     "n": "everything from A to B＝從 A 到 B 的所有事；help sb with sth＝幫某人做某事。"
+    },
+    {
+     "e": "Wibonele worked alone.",
+     "z": "Wibonele 獨自工作。",
+     "n": ""
+    },
+    {
+     "e": "Sometimes she had to lift clients who were much bigger than she was.",
+     "z": "有時她必須抬起比她大上許多的客戶。",
+     "n": "much 用來強調比較級 bigger；who 子句修飾 clients。"
+    },
+    {
+     "e": "It was hard work.",
+     "z": "這是很辛苦的工作。",
+     "n": ""
+    },
+    {
+     "e": "She earned only $9 an hour and received no benefits.",
+     "z": "她時薪只有 9 美元，而且沒有任何福利。",
+     "n": "benefits＝（健保、休假等）福利；no benefits＝完全沒有福利。這句是後面「題目：NOT true」的重點。"
+    },
+    {
+     "e": "If not for her second job as a babysitter and her husband’s wages, her family would not have made enough money to support their four children.",
+     "z": "要不是她的第二份保母工作和丈夫的薪水，她的家庭賺的錢不夠扶養四個孩子。",
+     "n": "If not for＝要不是…（與過去事實相反的假設，後面用 would have + 過去分詞）；support＝扶養；wages＝工資。",
+     "p": 1
+    },
+    {
+     "e": "“My paycheck was almost nothing.",
+     "z": "「我的薪水幾乎等於零。",
+     "n": "paycheck＝薪水（支票、薪資單）；almost nothing＝幾乎沒有。",
+     "p": 1
+    },
+    {
+     "e": "I was shocked by the amount of work we did and the pay we got,” Wibonele said.",
+     "z": "我對我們做的工作量和拿到的薪水感到震驚。」Wibonele 說。",
+     "n": "be shocked by＝對…感到震驚；the pay (that) we got 省略了關係代名詞 that。"
+    },
+    {
+     "e": "Wibonele’s experience shows a bigger problem in the long-term care workforce.",
+     "z": "Wibonele 的經歷顯示出長期照護人力中一個更大的問題。",
+     "n": "workforce＝勞動人力；個人經歷反映整個產業的問題（舉例手法）。",
+     "p": 1
+    },
+    {
+     "e": "Those who care for older adults in private homes and assisted living places face low wages and the risk of injury.",
+     "z": "在私人住宅和輔助生活機構照顧年長者的人，面臨低薪和受傷的風險。",
+     "n": "Those who＝…的人；assisted living＝輔助生活（提供照護的住宿機構）；face＝面臨。"
+    },
+    {
+     "e": "The industry also has trouble finding enough staff.",
+     "z": "這個產業也很難找到足夠的人手。",
+     "n": "have trouble (in) + V-ing＝做…有困難；staff＝員工（集合名詞）。"
+    },
+    {
+     "e": "Those findings are part of an investigative report by The Associated Press and CNHI News.",
+     "z": "這些發現是美聯社與 CNHI News 一份調查報導的一部分。",
+     "n": "investigative report＝調查報導；findings＝發現。"
+    },
+    {
+     "e": "The need for these workers is rising as more people get older.",
+     "z": "隨著越來越多人變老，對這些工作者的需求正在上升。",
+     "n": "as 在此表「隨著」；the need for＝對…的需求；get older＝變老。",
+     "p": 1
+    },
+    {
+     "e": "By 2030, about 20 percent of the U.S. population will be 65 or older, the U.S. Census Bureau says.",
+     "z": "美國人口普查局表示，到 2030 年，約 20% 的美國人口將年滿 65 歲或更老。",
+     "n": "By + 未來時間 → 用未來式；65 or older＝65 歲（含）以上；the U.S. Census Bureau says 是消息來源。"
+    },
+    {
+     "e": "“It’s a national problem, and it’s everywhere,” said Dr. Stephen Crystal.",
+     "z": "「這是全國性的問題，而且到處都是，」Stephen Crystal 博士說。",
+     "n": "新聞常用「said + 人名」的倒裝順序。",
+     "p": 1
+    },
+    {
+     "e": "He is director of the Rutgers Center for Health Services Research.",
+     "z": "他是羅格斯大學健康服務研究中心的主任。",
+     "n": "director 是職稱當補語，前面不加 the。"
+    },
+    {
+     "e": "Shortages and turnovers",
+     "z": "人力短缺與高離職率",
+     "n": "小標題。shortage＝短缺；turnover＝（員工）流動率、離職率。",
+     "p": 1
+    },
+    {
+     "e": "The industry has dealt with worker shortages and high turnover for years.",
+     "z": "這個產業多年來一直在處理人力短缺和高離職率的問題。",
+     "n": "has dealt with 是現在完成式（持續到現在）；deal with＝處理；turnover 在這裡是「離職率」。",
+     "p": 1
+    },
+    {
+     "e": "These problems got worse during the COVID-19 pandemic.",
+     "z": "這些問題在 COVID-19 疫情期間惡化。",
+     "n": "get worse＝變得更糟。"
+    },
+    {
+     "e": "Nursing care places lost many workers during the pandemic.",
+     "z": "護理照護機構在疫情期間流失了許多員工。",
+     "n": "places 在這裡指「機構、場所」。",
+     "p": 1
+    },
+    {
+     "e": "The workforce has still not fully recovered.",
+     "z": "人力至今仍未完全恢復。",
+     "n": "has still not fully recovered 現在完成式，強調「到現在還沒」。"
+    },
+    {
+     "e": "in March A study of nursing home providers by the American Health Care Association found almost all have open jobs and difficulty recruiting.",
+     "z": "美國健康照護協會對護理之家業者所做的一項研究發現，幾乎所有業者都有職缺，而且很難招募到人。",
+     "n": "原文開頭的「in March」位置疑似貼上時錯置（原意可能是 A study … in March），不影響句意；open jobs＝職缺；have difficulty (in) + V-ing；found (that) almost all… 省略了 that。"
+    },
+    {
+     "e": "Turnover is so bad at nursing homes that some lose all their employees within a year, said Alice Bonner.",
+     "z": "Alice Bonner 說，護理之家的離職率嚴重到有些機構一年內就失去所有員工。",
+     "n": "so…that＝如此…以致於；within a year＝一年之內。這句的 turnover 是考點（離職率）。",
+     "p": 1
+    },
+    {
+     "e": "She is director at the Center for Innovative Care in Aging at Brown University in Rhode Island.",
+     "z": "她是羅德島州布朗大學老化創新照護中心的主任。",
+     "n": ""
+    },
+    {
+     "e": "“The people who are left are working much harder, double shifts, overtime and with temporary workers,” Bonner said.",
+     "z": "「留下來的人工作得更辛苦——輪雙班、加班，還要和臨時人員一起工作，」Bonner 說。",
+     "n": "who are left＝留下來的人；double shift＝連續兩個班；overtime＝加班；temporary workers＝臨時工。",
+     "p": 1
+    },
+    {
+     "e": "Noelle Kovaleski is an administrator of the Carbondale Nursing and Rehabilitation Center in Pennsylvania.",
+     "z": "Noelle Kovaleski 是賓州 Carbondale 護理與復健中心的行政主管。",
+     "n": "administrator＝行政管理者；rehabilitation＝復健。",
+     "p": 1
+    },
+    {
+     "e": "She said the biggest difficulty is the lack of candidates.",
+     "z": "她說最大的困難是缺乏應徵者。",
+     "n": "lack of＝缺乏；candidate＝候選人、應徵者。"
+    },
+    {
+     "e": "One nurse supervisor job at her place went unfilled for two years.",
+     "z": "她那裡有一個護理主管職缺空了兩年。",
+     "n": "go unfilled＝（職缺）一直沒人補；go + 形容詞＝變成某種狀態。"
+    },
+    {
+     "e": "“There is no workforce coming in,” Kovaleski said.",
+     "z": "「沒有人力進來，」Kovaleski 說。",
+     "n": "coming in 是現在分詞，修飾 workforce。",
+     "p": 1
+    },
+    {
+     "e": "“They’re just not out there.”",
+     "z": "「他們根本就不在外頭（市場上找不到人）。」",
+     "n": "out there＝在外面（指勞動市場上）。"
+    },
+    {
+     "e": "Workers pass on these jobs for many reasons, including low pay and a competitive labor market.",
+     "z": "工作者因許多原因放棄這些工作，包括低薪和競爭激烈的勞動市場。",
+     "n": "pass on＝放棄、不接受；competitive labor market＝競爭的勞動市場（別的行業也在搶人）。",
+     "p": 1
+    },
+    {
+     "e": "Nurses, for example, can earn more money working at hospitals than nursing homes, Bonner noted.",
+     "z": "Bonner 指出，例如護理師在醫院工作能比在護理之家賺更多錢。",
+     "n": "for example 是插入語；working at hospitals than (working at) nursing homes 省略了重複的字。"
+    },
+    {
+     "e": "Experts expect more worker shortages as the industry grows.",
+     "z": "專家預期隨著產業成長，人力短缺會更嚴重。",
+     "n": "expect + 名詞；as＝隨著。",
+     "p": 1
+    },
+    {
+     "e": "The need for full-time workers in long-term care is expected to increase by 42 percent between 2021 and 2036, says the federal Health Resources and Services Administration.",
+     "z": "聯邦衛生資源與服務管理局表示，長期照護對全職人力的需求預計在 2021 到 2036 年間增加 42%。",
+     "n": "be expected to + V＝預期會…；increase by 42 percent＝增加了 42%（by 表示增加的幅度）；federal＝聯邦的。數字是考點。"
+    },
+    {
+     "e": "The need for direct care workers, who make up most of the workforce, is expected to grow 41 percent.",
+     "z": "對直接照護人員的需求（他們占了人力的大宗）預計成長 41%。",
+     "n": "make up＝組成、占…；兩個逗號之間的 who 子句是補充說明；注意這裡是 41%，與上一句的 42% 不同。"
+    },
+    {
+     "e": "Direct care workers are important in the lives of their patients.",
+     "z": "直接照護人員在病患的生活中很重要。",
+     "n": "",
+     "p": 1
+    },
+    {
+     "e": "They help with bathing, medication and meals.",
+     "z": "他們協助洗澡、用藥和用餐。",
+     "n": "help with＝協助…；medication＝藥物（治療）。"
+    },
+    {
+     "e": "These workers are mostly women and people of color.",
+     "z": "這些工作者多半是女性與有色人種。",
+     "n": "people of color＝有色人種。"
+    },
+    {
+     "e": "Many are immigrants.",
+     "z": "許多人是移民。",
+     "n": ""
+    },
+    {
+     "e": "Victoria Gardner is unable to use her arms and legs.",
+     "z": "Victoria Gardner 無法使用她的手腳。",
+     "n": "be unable to＝無法…。",
+     "p": 1
+    },
+    {
+     "e": "She considers her at-home caregiver to be a lifeline.",
+     "z": "她把居家照顧者視為生命線。",
+     "n": "consider A (to be) B＝認為 A 是 B；lifeline＝生命線。"
+    },
+    {
+     "e": "Her caregiver helps her 16 hours each day.",
+     "z": "她的照顧者每天協助她 16 小時。",
+     "n": ""
+    },
+    {
+     "e": "Without this care, Gardner could not bathe, prepare meals, do laundry or clean her home.",
+     "z": "沒有這樣的照顧，Gardner 就無法洗澡、準備餐點、洗衣服或打掃家裡。",
+     "n": "Without＝如果沒有（相當於 if 子句，所以用 could not）；do laundry＝洗衣服。"
+    },
+    {
+     "e": "“My situation is fragile because I have one caregiver,” Gardner said.",
+     "z": "「我的處境很脆弱，因為我只有一位照顧者，」Gardner 說。",
+     "n": "fragile＝脆弱的、易碎的。",
+     "p": 1
+    },
+    {
+     "e": "“I’m not alone in that.”",
+     "z": "「在這一點上，我不是唯一的。」",
+     "n": "not alone in that＝在這點上並不孤單（很多人也一樣）。"
+    },
+    {
+     "e": "The industry added about 1.5 million new direct care workers between 2012 and 2022.",
+     "z": "這個產業在 2012 到 2022 年間新增了約 150 萬名直接照護人員。",
+     "n": "1.5 million＝150 萬。",
+     "p": 1
+    },
+    {
+     "e": "It is expected to add close to 800,000 new direct care jobs through 2032, which experts say will be hard to fill.",
+     "z": "預計到 2032 年還會新增接近 80 萬個直接照護職缺，專家說這些職缺將很難補滿。",
+     "n": "close to＝接近；through 2032＝直到 2032 年（含）；which 指前面整件事；fill a job＝補職缺。"
+    },
+    {
+     "e": "Low pay is a big reason for the worker shortages.",
+     "z": "低薪是人力短缺的一大原因。",
+     "n": "",
+     "p": 1
+    },
+    {
+     "e": "The average yearly wage for home health and personal care aides was $33,380 in May 2023.",
+     "z": "2023 年 5 月，居家健康與個人照顧助理的平均年薪為 33,380 美元。",
+     "n": "aide＝助理；average yearly wage＝平均年薪。"
+    },
+    {
+     "e": "These earnings were similar to cafeteria attendants and retail sales workers.",
+     "z": "這些收入和自助餐廳服務員及零售銷售人員的收入相近。",
+     "n": "be similar to＝與…相似；比較對象省略了 those of（the earnings of）。"
+    },
+    {
+     "e": "Experts say funding is a reason wages are low.",
+     "z": "專家說經費是薪資偏低的一個原因。",
+     "n": "funding＝經費；wages are low 是修飾 reason 的子句。",
+     "p": 1
+    },
+    {
+     "e": "Medicaid is the main payer of long-term care services.",
+     "z": "醫療補助（Medicaid）是長期照護服務的主要付費者。",
+     "n": "Medicaid＝美國聯邦與州政府提供的低收入醫療補助；payer＝付款方。"
+    },
+    {
+     "e": "But many experts say Medicaid reimbursement rates are too low to properly pay workers.",
+     "z": "但許多專家說 Medicaid 的給付費率太低，無法適當地支付工作者薪資。",
+     "n": "too…to＝太…以致不能；reimbursement＝（費用的）補償、給付。上三句合起來是「低薪原因」的答案。"
+    },
+    {
+     "e": "Some states have tried to improve the workforce by requiring a percentage of providers’ Medicaid reimbursements to go to direct care worker wages.",
+     "z": "有些州嘗試改善人力，要求提供者的 Medicaid 給付中有一定比例要用於直接照護人員的薪資。",
+     "n": "by + V-ing＝藉由；require A to go to B＝要求 A 用在 B；a percentage of＝一定比例的。",
+     "p": 1
+    },
+    {
+     "e": "Others have used money from the 2021 American Rescue Plan Act to increase wages and recruiting efforts.",
+     "z": "另一些州則利用 2021 年《美國救援計畫法案》的經費提高薪資並加強招募。",
+     "n": "Others＝其他的州；recruiting efforts＝招募的努力。"
+    },
+    {
+     "e": "Meanwhile, the Biden administration made a rule in April requiring 80 percent of Medicaid payments for homecare services go to pay workers.",
+     "z": "同時，拜登政府在 4 月訂了一項規定，要求居家照護服務的 Medicaid 給付有 80% 要用來支付工作者薪資。",
+     "n": "requiring … go（省略 that 的原形動詞用法；完整為 requiring that … go）；Meanwhile＝同時；80% 是這條規定的數字。"
+    },
+    {
+     "e": "Another reason long-term care workers are leaving the field, researchers say, is a lack of respect inside and outside the industry.",
+     "z": "研究人員說，長期照護工作者離開這個領域的另一個原因，是產業內外都缺乏尊重。",
+     "n": "researchers say 是插入語；leave the field＝離開這個行業；a lack of＝缺乏。",
+     "p": 1
+    },
+    {
+     "e": "Barbara Bowers is founding director of the Center for Aging Research and Education at the University of Wisconsin-Madison.",
+     "z": "Barbara Bowers 是威斯康辛大學麥迪遜分校老化研究與教育中心的創辦主任。",
+     "n": "founding director＝創辦主任。",
+     "p": 1
+    },
+    {
+     "e": "She said of long-term care workers, “I don’t think they get anywhere near the respect they deserve for the very hard work they do.”",
+     "z": "她談到長期照護工作者時說：「我認為他們付出這麼辛苦的工作，卻遠遠沒有得到應得的尊重。」",
+     "n": "not anywhere near＝遠不及；deserve＝應得；the respect (that) they deserve 省略了關係代名詞；the very hard work 的 very 用來強調。"
+    },
+    {
+     "e": "Zulma Torres is a long-time home health aide in New York City.",
+     "z": "Zulma Torres 是紐約市一位資深的居家健康照顧員。",
+     "n": "long-time＝長期的、資深的。",
+     "p": 1
+    },
+    {
+     "e": "She said she used to cry after work because of how people treated her.",
+     "z": "她說她以前下班後常因為別人對待她的方式而哭泣。",
+     "n": "used to + V＝過去常常；because of 後面接名詞（how 子句當名詞）。"
+    },
+    {
+     "e": "For years, she earned $6.25 an hour.",
+     "z": "多年來，她的時薪只有 6.25 美元。",
+     "n": "",
+     "p": 1
+    },
+    {
+     "e": "Sometimes, clients treated her like a maid, expecting her to cook for the entire family.",
+     "z": "有時客戶把她當成女傭，期待她為全家人煮飯。",
+     "n": "treat sb like＝把某人當作；expecting 是分詞構句，表伴隨的動作；expect sb to V＝期待某人做…。"
+    },
+    {
+     "e": "In some cases, when she took her client to the hospital, she felt judged by the nurses and doctors.",
+     "z": "在某些情況下，當她帶客戶去醫院時，她覺得被護理師和醫師用有色眼光看待。",
+     "n": "felt judged＝覺得被評判；in some cases＝在某些情況下。"
+    },
+    {
+     "e": "“Many times,” Torres said, “you feel like just walking out.”",
+     "z": "「很多時候，」Torres 說，「你真的會想直接走人。」",
+     "n": "feel like + V-ing＝想要…；walk out＝（憤而）離開、辭職。原文的引號位置有點錯置，不影響句意。",
+     "p": 1
+    },
+    {
+     "e": "Culix Wibonele, the certified nursing assistant in Atlanta, now earns $18 per hour at an assisted living facility.",
+     "z": "亞特蘭大的認證護理助理 Culix Wibonele，現在在一間輔助生活機構的時薪為 18 美元。",
+     "n": "the certified nursing assistant in Atlanta 是同位語（補充說明她是誰）；facility＝設施、機構。",
+     "p": 1
+    },
+    {
+     "e": "But she has had to put up with years of low wages, layoffs, and severe headaches from being injured by a client.",
+     "z": "但她必須忍受多年的低薪、裁員，以及因被客戶弄傷而造成的嚴重頭痛。",
+     "n": "has had to＝現在完成式的 have to；put up with＝忍受；layoff＝裁員；from being injured＝因為受傷（被動動名詞）。"
+    },
+    {
+     "e": "She still feels she is not paid enough.",
+     "z": "她仍覺得自己的薪水不夠。",
+     "n": "be paid enough＝被給付足夠的薪水（被動語態）。"
+    },
+    {
+     "e": "“I can go to Walmart and make more money than being a CNA,” Wibonele said.",
+     "z": "「我去沃爾瑪工作賺的錢，都比當 CNA 還多，」Wibonele 說。",
+     "n": "make money＝賺錢；than being a CNA＝比起當 CNA（比較對象是動名詞）。"
+    },
+    {
+     "e": "Still, even with the low pay, she plans to stay in the industry.",
+     "z": "儘管如此，即使薪水低，她仍打算留在這個行業。",
+     "n": "句首的 Still＝儘管如此；even with＝即使有。",
+     "p": 1
+    },
+    {
+     "e": "In addition to working as a CNA, Wibonele is studying at Georgia State University to become a registered nurse in long-term care.",
+     "z": "除了擔任 CNA 之外，Wibonele 也在喬治亞州立大學進修，要成為長期照護的註冊護理師。",
+     "n": "in addition to + V-ing＝除了…之外還；registered nurse＝註冊護理師（RN）。"
+    },
+    {
+     "e": "She said, “I love the older generation, their wisdom, their stories.",
+     "z": "她說：「我愛老一輩的人，愛他們的智慧和故事。",
+     "n": "the older generation＝老一輩；their wisdom, their stories 是 the older generation 的補充。",
+     "p": 1
+    },
+    {
+     "e": "I love knowing that I am doing something while they are still here on the earth.”",
+     "z": "我喜歡知道，在他們還在世上的時候，我正在為他們做些什麼。」",
+     "n": "love + V-ing＝喜愛…；while＝趁著；still here on the earth＝還活在世上。"
+    },
+    {
+     "e": "And that’s the Health & Lifestyle report.",
+     "z": "這就是《健康與生活》報導。",
+     "n": "節目結尾慣用語。",
+     "p": 1
+    },
+    {
+     "e": "I’m Anna Matteo.",
+     "z": "我是 Anna Matteo。",
+     "n": ""
+    },
+    {
+     "e": "And I’m Dan Friedell.",
+     "z": "我是 Dan Friedell。",
+     "n": ""
+    },
+    {
+     "e": "Josh Kelety reported this story for the Associated Press and Eric Scicchitano reported it for CNHI News.",
+     "z": "Josh Kelety 為美聯社報導了這則新聞，Eric Scicchitano 則為 CNHI News 報導。",
+     "n": "report on/for＝為…報導。",
+     "p": 1
+    },
+    {
+     "e": "Anna Matteo adapted it for VOA Learning English.",
+     "z": "Anna Matteo 為 VOA 英語學習節目改寫了這篇。",
+     "n": "adapt A for B＝為 B 改寫 A；表示本文是簡化後的英文。"
+    }
+   ],
+   "q": [
+    {
+     "q": "What is the main idea of the article?",
+     "qz": "這篇文章的主旨是什麼？",
+     "o": [
+      "The COVID-19 pandemic changed how nursing homes are built.",
+      "Long-term care jobs are hard to fill because of low pay, injury risks and a lack of respect, while the need for workers keeps growing.",
+      "Medicaid should pay for all hospital care for older adults.",
+      "Culix Wibonele is the only care worker who wants to leave the industry."
+     ],
+     "oz": [
+      "COVID-19 疫情改變了護理之家的建造方式。",
+      "長期照護的工作因低薪、受傷風險和缺乏尊重而難以找到人，但對人力的需求持續增加。",
+      "Medicaid 應該支付年長者所有的醫院照護費用。",
+      "Culix Wibonele 是唯一想離開這個行業的照護工作者。"
+     ],
+     "a": 1,
+     "w": "第 13–16 句點出全文主題：Wibonele 的經驗反映長照人力的大問題（低薪、受傷風險、缺人）。後文依序說明需求上升（第 18 句）、短缺與離職（第 22 句起）、低薪（第 52 句起）與缺乏尊重（第 61 句）。",
+     "v": "shortage＝短缺；turnover＝離職率；workforce＝勞動人力。",
+     "x": "A 疫情只是讓短缺惡化（第 23 句），不是主題，也沒談建築；C 文中沒說 Medicaid 該付醫院照護，只說它是長照的主要付費者且給付偏低；D 太窄，而且 Wibonele 反而打算留在這個行業（第 74 句）。主旨題要選能涵蓋全文的選項。"
+    },
+    {
+     "q": "Which of the following was NOT true about Wibonele’s first job as a CNA in 2014?",
+     "qz": "關於 Wibonele 2014 年第一份 CNA 工作，下列哪一項「不」正確？",
+     "o": [
+      "She mostly worked alone in her clients’ homes.",
+      "She earned only $9 an hour.",
+      "She received benefits from her employer.",
+      "She sometimes had to lift clients who were bigger than she was."
+     ],
+     "oz": [
+      "她多半獨自在客戶家中工作。",
+      "她時薪只有 9 美元。",
+      "她從雇主那裡得到福利。",
+      "她有時必須抬起比她高大的客戶。"
+     ],
+     "a": 2,
+     "w": "第 9 句：She earned only $9 an hour and received no benefits——沒有福利，所以 C 是錯的。A 對應第 6 句（Wibonele worked alone）；B 對應第 9 句；D 對應第 7 句。",
+     "v": "benefits＝福利；NOT true＝找錯誤的選項。",
+     "x": "題目有 NOT，要選「文中沒有或相反」的敘述。A、B、D 都能在前段找到原句；只有 C 與第 9 句的 received no benefits 相反。"
+    },
+    {
+     "q": "In the sentence “Turnover is so bad at nursing homes that some lose all their employees within a year,” the word “turnover” is closest in meaning to:",
+     "qz": "在「Turnover is so bad at nursing homes that some lose all their employees within a year」這句中，turnover 的意思最接近：",
+     "o": [
+      "the rate at which workers leave their jobs and have to be replaced",
+      "the amount of money a nursing home earns each year",
+      "a change in the hours that nurses work",
+      "the training given to new workers"
+     ],
+     "oz": [
+      "員工離職並需要被補人的比率",
+      "護理之家每年賺的金額",
+      "護理師工時的變動",
+      "提供給新員工的訓練"
+     ],
+     "a": 0,
+     "w": "第 27 句：turnover 嚴重到有些機構一年內失去所有員工 → 指員工不斷離職、需要補人的比率（離職率）。第 22 句 shortages and high turnover 也一起出現，說明是「人力流失」的問題。",
+     "v": "turnover（人事）＝離職率、人員流動率；replace＝補人、取代。",
+     "x": "B 營業額（也是 turnover 的另一個意思，在商業文章常見，但這裡談的是員工）；C、D 與「失去所有員工」無關。同一個字有多義時，要代回句子看哪個說得通。"
+    },
+    {
+     "q": "According to the article, the need for full-time workers in long-term care is expected to increase by how much between 2021 and 2036?",
+     "qz": "根據文章，2021 到 2036 年間，長期照護對全職人力的需求預計增加多少？",
+     "o": [
+      "20 percent",
+      "41 percent",
+      "80 percent",
+      "42 percent"
+     ],
+     "oz": [
+      "20%",
+      "41%",
+      "80%",
+      "42%"
+     ],
+     "a": 3,
+     "w": "第 38 句：increase by 42 percent between 2021 and 2036。41% 是「直接照護人員」的成長（第 39 句）；20% 是 2030 年 65 歲以上人口比例（第 18 句）；80% 是 Medicaid 給付須用於薪資的規定（第 60 句）。",
+     "v": "increase by＝增加了（幅度）；full-time＝全職。",
+     "x": "這題的三個干擾選項都來自文中其他數字，是典型的「數字陷阱」。作答時要先對應題目的主詞（full-time workers）與年份，再找數字。"
+    },
+    {
+     "q": "According to experts, why are wages for care workers so low?",
+     "qz": "根據專家的說法，為什麼照護工作者的薪資這麼低？",
+     "o": [
+      "Most care workers refuse to work overtime.",
+      "Medicaid, the main payer, pays rates that are too low to properly pay workers.",
+      "The government does not allow employers to raise pay.",
+      "Care workers do not need any training for their jobs."
+     ],
+     "oz": [
+      "多數照護工作者拒絕加班。",
+      "主要付費者 Medicaid 的給付費率太低，無法適當支付工作者薪資。",
+      "政府不允許雇主加薪。",
+      "照護工作者的工作不需要任何訓練。"
+     ],
+     "a": 1,
+     "w": "第 55–57 句：專家說經費是薪資低的原因；Medicaid 是長照服務的主要付費者，但給付費率太低，無法適當支付工作者。",
+     "v": "reimbursement＝（費用）補償、給付；payer＝付款方；too…to＝太…而不能。",
+     "x": "A 文中提到的是留下來的人被迫加班（第 29 句），不是拒絕加班；C 文中反而有州和聯邦想提高薪資的做法（第 58、60 句）；D 文中沒有談訓練。注意干擾項常把文中的字詞放進錯誤的因果關係。"
+    }
+   ],
+   "v": [
+    {
+     "w": "long-term care",
+     "p": "n.",
+     "z": "長期照護",
+     "x": "The industry also has trouble finding enough staff in long-term care."
+    },
+    {
+     "w": "certified nursing assistant (CNA)",
+     "p": "n.",
+     "z": "認證護理助理",
+     "x": "she worked as a certified nursing assistant"
+    },
+    {
+     "w": "benefits",
+     "p": "n.",
+     "z": "（工作）福利",
+     "x": "She earned only $9 an hour and received no benefits."
+    },
+    {
+     "w": "wage",
+     "p": "n.",
+     "z": "工資",
+     "x": "low wages and the risk of injury"
+    },
+    {
+     "w": "workforce",
+     "p": "n.",
+     "z": "勞動人力",
+     "x": "a bigger problem in the long-term care workforce"
+    },
+    {
+     "w": "shortage",
+     "p": "n.",
+     "z": "短缺",
+     "x": "worker shortages and high turnover"
+    },
+    {
+     "w": "turnover",
+     "p": "n.",
+     "z": "離職率、人員流動率",
+     "x": "high turnover at nursing homes"
+    },
+    {
+     "w": "recruit",
+     "p": "v.",
+     "z": "招募",
+     "x": "difficulty recruiting"
+    },
+    {
+     "w": "candidate",
+     "p": "n.",
+     "z": "應徵者、候選人",
+     "x": "the lack of candidates"
+    },
+    {
+     "w": "overtime",
+     "p": "n.",
+     "z": "加班",
+     "x": "double shifts, overtime and temporary workers"
+    },
+    {
+     "w": "administrator",
+     "p": "n.",
+     "z": "行政管理者",
+     "x": "an administrator of the nursing and rehabilitation center"
+    },
+    {
+     "w": "direct care worker",
+     "p": "n.",
+     "z": "直接照護人員",
+     "x": "Direct care workers help with bathing, medication and meals."
+    },
+    {
+     "w": "caregiver",
+     "p": "n.",
+     "z": "照顧者",
+     "x": "her at-home caregiver"
+    },
+    {
+     "w": "lifeline",
+     "p": "n.",
+     "z": "生命線",
+     "x": "She considers her caregiver to be a lifeline."
+    },
+    {
+     "w": "fragile",
+     "p": "adj.",
+     "z": "脆弱的",
+     "x": "My situation is fragile."
+    },
+    {
+     "w": "reimbursement",
+     "p": "n.",
+     "z": "（費用）給付、補償",
+     "x": "Medicaid reimbursement rates are too low"
+    },
+    {
+     "w": "deserve",
+     "p": "v.",
+     "z": "應得",
+     "x": "the respect they deserve"
+    },
+    {
+     "w": "put up with",
+     "p": "phr. v.",
+     "z": "忍受",
+     "x": "put up with years of low wages"
+    },
+    {
+     "w": "layoff",
+     "p": "n.",
+     "z": "裁員",
+     "x": "low wages, layoffs, and severe headaches"
+    },
+    {
+     "w": "registered nurse (RN)",
+     "p": "n.",
+     "z": "註冊護理師",
+     "x": "studying to become a registered nurse"
+    }
+   ]
+  }
+ ]
+}
