@@ -1,0 +1,578 @@
+{
+ "packs": [
+  {
+   "id": "r-less-alcohol",
+   "k": "read",
+   "t": "Less or No Alcohol Is Better for Health（VOA）",
+   "s": [
+    {
+     "e": "From VOA Learning English, this is the Health & Lifestyle report.",
+     "z": "來自 VOA 英語學習節目，這裡是《健康與生活》報導。",
+     "n": "VOA 節目固定的開場語。"
+    },
+    {
+     "e": "Alcohol is often consumed in social gatherings from happy hours after work to birthday parties on the weekend.",
+     "z": "酒精常在社交聚會中被飲用，從下班後的歡樂時光到週末的生日派對都是。",
+     "n": "consume＝消費、飲用；is consumed 是被動語態；gathering＝聚會；from A to B＝從 A 到 B。",
+     "p": 1
+    },
+    {
+     "e": "Drinking some alcohol is normal and believed to be good for heart health.",
+     "z": "喝一點酒是正常的，而且被認為對心臟健康有益。",
+     "n": "Drinking some alcohol 是動名詞片語當主詞；(is) believed to be＝被認為是…；這是後面要被推翻的「舊觀念」。"
+    },
+    {
+     "e": "However, new research may have put an end to that idea.",
+     "z": "然而，新的研究可能已經終結了這個想法。",
+     "n": "However＝轉折；may have + 過去分詞＝可能已經…；put an end to＝終結。",
+     "p": 1
+    },
+    {
+     "e": "Dr. Timothy Naimi directs the Canadian Institute for Substance Use Research at the University of Victoria.",
+     "z": "Timothy Naimi 醫師主持維多利亞大學的加拿大物質使用研究所。",
+     "n": "direct 在這裡是「主持、領導」；substance use＝物質（酒精、藥物等）使用。",
+     "p": 1
+    },
+    {
+     "e": "He said, “Drinking less is a great way to be healthier.”",
+     "z": "他說：「少喝一點，是讓自己更健康的好方法。」",
+     "n": "Drinking less 是動名詞當主詞；a way to V＝…的方法。"
+    },
+    {
+     "e": "Are drinking guidelines changing?",
+     "z": "飲酒指引正在改變嗎？",
+     "n": "小標題。guidelines＝指引、準則。",
+     "p": 1
+    },
+    {
+     "e": "Guidelines, or advice, for drinking alcohol differ greatly from country to country.",
+     "z": "各國對飲酒的指引（也就是建議）差異很大。",
+     "n": "or advice 是對 Guidelines 的換句話說；differ from country to country＝各國不同；greatly＝大大地。",
+     "p": 1
+    },
+    {
+     "e": "But overall, the advice has been moving toward drinking less.",
+     "z": "但整體來說，這些建議一直朝向「少喝」的方向移動。",
+     "n": "overall＝整體而言；has been moving 是現在完成進行式，表示一個持續的趨勢。"
+    },
+    {
+     "e": "Britain, France, Denmark, Holland, and Australia recently reviewed new evidence and lowered the suggested amount of alcohol consumption.",
+     "z": "英國、法國、丹麥、荷蘭和澳洲最近檢視了新的證據，並降低了建議的飲酒量。",
+     "n": "review＝檢視；evidence＝證據；the suggested amount＝建議的量；consumption＝攝取量。",
+     "p": 1
+    },
+    {
+     "e": "Ireland went further than most.",
+     "z": "愛爾蘭走得比多數國家更遠。",
+     "n": "go further＝更進一步；than most (countries)。",
+     "p": 1
+    },
+    {
+     "e": "It will require cancer warning descriptions on alcohol starting in 2026.",
+     "z": "它將從 2026 年起，要求酒類產品標示癌症警語。",
+     "n": "require＝要求；starting in 2026＝從 2026 年開始；warning descriptions＝警示說明。"
+    },
+    {
+     "e": "Carina Ferreira-Borges is an adviser for alcohol at the World Health Organization office for Europe.",
+     "z": "Carina Ferreira-Borges 是世界衛生組織歐洲辦事處的酒精顧問。",
+     "n": "adviser＝顧問（也可拼 advisor）。",
+     "p": 1
+    },
+    {
+     "e": "She said scientists see “evidence linking alcohol to over 200 health conditions, including cancers, cardiovascular diseases and injuries.”",
+     "z": "她說，科學家看到「有證據把酒精與超過 200 種健康狀況連結在一起，包括癌症、心血管疾病和傷害」。",
+     "n": "link A to B＝把 A 與 B 連結；linking 是現在分詞，修飾 evidence；over 200＝超過 200；cardiovascular＝心血管的。"
+    },
+    {
+     "e": "Overall, people may have already been moving toward drinking less alcohol.",
+     "z": "整體而言，人們可能早就已經在朝少喝酒的方向前進了。",
+     "n": "may have already been moving＝可能早已在…（推測過去持續的狀態）。",
+     "p": 1
+    },
+    {
+     "e": "Social calendar events called “Dry January” and “Sober October” are celebrated with non-alcoholic drinks.",
+     "z": "被稱為「乾一月（Dry January）」和「清醒十月（Sober October）」的社交行事曆活動，是用無酒精飲料來慶祝的。",
+     "n": "called… 是過去分詞片語修飾 events；non-alcoholic＝不含酒精的。"
+    },
+    {
+     "e": "\"Dry\" means no alcohol.",
+     "z": "「Dry」的意思是不含酒精。",
+     "n": "dry 在這裡不是「乾燥」，而是「禁酒的、滴酒不沾的」。"
+    },
+    {
+     "e": "And a sober person is not affected by alcohol.",
+     "z": "而「清醒（sober）」的人，就是不受酒精影響的人。",
+     "n": "sober＝沒有喝酒、清醒的；be affected by＝受…影響。"
+    },
+    {
+     "e": "“People my age are way more accepting of it,” said Tessa Weber.",
+     "z": "「跟我同年紀的人，對這件事（不喝酒）接受度高多了，」Tessa Weber 說。",
+     "n": "way 在口語中＝很、遠遠地（way more＝多得多）；be accepting of＝願意接受。",
+     "p": 1
+    },
+    {
+     "e": "The 28-year-old from Austin, Texas said she stopped drinking for Dry January after seeing how alcohol increased her anxiety.",
+     "z": "這位來自德州奧斯汀、28 歲的女性說，她是在看到酒精如何增加她的焦慮後，為了「乾一月」而戒酒的。",
+     "n": "28-year-old 當名詞用（28 歲的人）；after seeing how… 是「after + V-ing」；anxiety＝焦慮。"
+    },
+    {
+     "e": "She liked the results — better sleep, more energy — and has stuck with it.",
+     "z": "她喜歡這些結果——睡得更好、更有精神——所以一直堅持下去。",
+     "n": "stick with＝堅持；has stuck 是現在完成式（持續到現在）；破折號之間是對 results 的說明。這句是字義題的考點。"
+    },
+    {
+     "e": "Flawed studies on alcohol",
+     "z": "有缺陷的酒精研究",
+     "n": "小標題。flawed＝有缺陷的。",
+     "p": 1
+    },
+    {
+     "e": "The idea that alcohol can be heart-friendly came from imperfect studies comparing groups of people by how much they drink.",
+     "z": "「酒精對心臟友善」這個想法，來自一些不完美的研究，它們依喝酒量的多寡來比較不同組別的人。",
+     "n": "The idea that… 的 that 是同位語子句；imperfect＝不完美的；comparing… 是現在分詞，修飾 studies；by how much they drink＝依他們喝多少。",
+     "p": 1
+    },
+    {
+     "e": "Usually, alcohol consumption was measured at one point in time.",
+     "z": "通常，酒精攝取量只在某一個時間點測量。",
+     "n": "at one point in time＝在某一個時間點（只量一次，無法反映長期）。",
+     "p": 1
+    },
+    {
+     "e": "And none of them compare drinkers and non-drinkers.",
+     "z": "而且它們當中沒有一個去比較喝酒的人和不喝酒的人。",
+     "n": "none of them＋動詞：這裡的 them 指前面提到的研究；原文用現在式 compare（與前句過去式不一致），不影響句意。"
+    },
+    {
+     "e": "As a result, these studies could not prove cause and effect.",
+     "z": "因此，這些研究無法證明因果關係。",
+     "n": "As a result＝因此；cause and effect＝因果關係；could not prove＝無法證明。"
+    },
+    {
+     "e": "People who report drinking an average amount of alcohol usually have higher income, education, and better health care.",
+     "z": "自稱飲酒量中等的人，通常收入較高、教育程度較高，也有較好的醫療照護。",
+     "n": "report + V-ing＝自述（有）…；an average amount＝中等的量；這句在說「干擾因素」。",
+     "p": 1
+    },
+    {
+     "e": "“It turns out that when you adjust for those things, the benefits tend to disappear,” Dr. Naimi said.",
+     "z": "「結果發現，當你把這些因素調整（校正）掉之後，那些好處往往就消失了，」Naimi 醫師說。",
+     "n": "It turns out that…＝結果發現…；adjust for＝（統計上）校正…的影響；tend to＝往往會。"
+    },
+    {
+     "e": "Most studies also did not include younger people.",
+     "z": "多數研究也沒有納入較年輕的人。",
+     "n": "include＝納入。",
+     "p": 1
+    },
+    {
+     "e": "And almost half of the people who die from alcohol-related causes die before the age of 50.",
+     "z": "而且，死於與酒精有關原因的人當中，將近一半在 50 歲之前就過世了。",
+     "n": "die from＝死於；alcohol-related＝與酒精有關的；almost half＝將近一半；before the age of 50＝50 歲以前。"
+    },
+    {
+     "e": "“If you’re studying people who survived into middle age, didn’t quit drinking because of a problem and didn’t become a heavy drinker, that’s a very select group,” Naimi said.",
+     "z": "「如果你研究的是活到中年、沒有因為問題而戒酒、也沒有變成重度飲酒者的人，那是一群非常特殊（經過篩選）的人，」Naimi 說。",
+     "n": "survive into＝存活到…；quit＝戒除；select group＝經過挑選的群體（有倖存者偏差）；heavy drinker＝酗酒者。",
+     "p": 1
+    },
+    {
+     "e": "“It creates an appearance of a benefit for moderate drinkers.”",
+     "z": "「這會讓適量飲酒者看起來好像有好處。」",
+     "n": "an appearance of＝…的表象（看起來像，其實不是）；moderate＝適度的。"
+    },
+    {
+     "e": "Other studies challenge the idea that alcohol has benefits.",
+     "z": "其他研究則質疑酒精有好處的想法。",
+     "n": "challenge＝質疑、挑戰；the idea that… 同位語子句。",
+     "p": 1
+    },
+    {
+     "e": "These studies compare people with a certain gene variant that makes it unpleasant to drink to people without this gene variant.",
+     "z": "這些研究把帶有某種基因變異（使人喝酒會不舒服）的人，與沒有這種基因變異的人做比較。",
+     "n": "gene variant＝基因變異；that makes it unpleasant to drink＝使喝酒變得不舒服（it 是虛受詞）；compare A to B＝把 A 與 B 比較。",
+     "p": 1
+    },
+    {
+     "e": "People with this gene tend to drink very little or not at all.",
+     "z": "有這個基因的人，往往很少喝酒或完全不喝。",
+     "n": "tend to＝往往；little＝很少（不可數）；not at all＝完全不。"
+    },
+    {
+     "e": "One of these studies found people with the gene variant have a lower risk of heart disease.",
+     "z": "其中一項研究發現，有這個基因變異的人，心臟病風險較低。",
+     "n": "found (that) 省略 that；a lower risk of＝較低的…風險。"
+    },
+    {
+     "e": "This may supply more proof that alcohol does not protect people from heart problems.",
+     "z": "這可能提供更多證據，證明酒精並不能保護人們免於心臟問題。",
+     "n": "supply＝提供；proof that…＝證據（同位語子句）；protect A from B＝保護 A 免於 B；may＝可能（不確定）。"
+    },
+    {
+     "e": "How many drinks per day is safe?",
+     "z": "每天喝幾杯是安全的？",
+     "n": "小標題。",
+     "p": 1
+    },
+    {
+     "e": "So, how many alcoholic drinks can people safely have every day?",
+     "z": "那麼，人們每天可以安全地喝幾杯含酒精的飲料？",
+     "n": "alcoholic＝含酒精的；safely 修飾 have。",
+     "p": 1
+    },
+    {
+     "e": "That depends.",
+     "z": "這要看情況。",
+     "n": "That depends.＝視情況而定（短答）。"
+    },
+    {
+     "e": "Drinking alcohol raises the risk of several kinds of cancer, including colon, liver, breast, mouth, and throat.",
+     "z": "喝酒會提高好幾種癌症的風險，包括結腸癌、肝癌、乳癌、口腔癌和喉癌。",
+     "n": "raise the risk of＝提高…的風險；including 後面列出的是癌症的部位。",
+     "p": 1
+    },
+    {
+     "e": "Alcohol breaks down in the body into a substance called acetaldehyde.",
+     "z": "酒精在體內會分解成一種叫乙醛（acetaldehyde）的物質。",
+     "n": "break down into＝分解成；a substance called…＝一種叫做…的物質。"
+    },
+    {
+     "e": "This substance can damage your cells and stop them from repairing themselves.",
+     "z": "這種物質會傷害你的細胞，並使它們無法自我修復。",
+     "n": "stop A from V-ing＝使 A 無法做…；repair themselves＝自我修復。"
+    },
+    {
+     "e": "That creates the conditions for cancer to grow.",
+     "z": "這就為癌症的生長創造了條件。",
+     "n": "create the conditions for＝創造…的條件；for cancer to grow＝讓癌症生長（for + 名詞 + to V）。"
+    },
+    {
+     "e": "Thousands of U.S. deaths per year could be prevented if people follow the U.S. government’s guidelines.",
+     "z": "如果人們遵守美國政府的指引，每年可以避免數千例美國人的死亡。",
+     "n": "could be prevented＝可能被避免（被動，假設語氣）；thousands of＝數千；follow＝遵守。",
+     "p": 1
+    },
+    {
+     "e": "They advise men to limit themselves to two drinks or fewer per day and women to one drink or fewer per day, Naimi said.",
+     "z": "Naimi 說，這些指引建議男性每天限制在兩杯或更少，女性每天限制在一杯或更少。",
+     "n": "advise A to V＝建議 A 做…；limit oneself to＝把自己限制在…；two drinks or fewer 用 fewer（可數）；women 後面省略了 to limit themselves。數字是考點。"
+    },
+    {
+     "e": "One drink is the equivalent of about one can of beer, a glass of wine, or a very small glass of hard alcohol.",
+     "z": "一杯的量大約相當於一罐啤酒、一杯葡萄酒，或一小杯烈酒。",
+     "n": "the equivalent of＝相當於；hard alcohol＝烈酒。",
+     "p": 1
+    },
+    {
+     "e": "Naimi served on an advisory committee.",
+     "z": "Naimi 曾在一個諮詢委員會任職。",
+     "n": "serve on＝擔任（委員會）成員；advisory committee＝諮詢委員會。",
+     "p": 1
+    },
+    {
+     "e": "That committee wanted to lower the guideline for men to one drink per day.",
+     "z": "那個委員會想把男性的標準降到每天一杯。",
+     "n": "lower A to B＝把 A 降到 B。"
+    },
+    {
+     "e": "However, that advice was rejected when the federal guideline came out in 2020.",
+     "z": "然而，在 2020 年聯邦指引公布時，那項建議被否決了。",
+     "n": "reject＝否決；come out＝（正式）發布；federal＝聯邦的。所以現行對男性仍是「兩杯或更少」。"
+    },
+    {
+     "e": "“The simple message that’s best supported by the evidence is that, if you drink, less is better when it comes to health,” Naimi said.",
+     "z": "「證據最能支持的簡單訊息是：如果你要喝，就健康而言，越少越好，」Naimi 說。",
+     "n": "best supported by the evidence＝最受證據支持；when it comes to＝說到、就…而言；less is better 是全文結論。",
+     "p": 1
+    },
+    {
+     "e": "On its website, the National Institute of Health says some people should not consume alcohol at all.",
+     "z": "美國國家衛生研究院在其網站上表示，有些人完全不該飲酒。",
+     "n": "not…at all＝完全不…；原文寫 National Institute of Health，一般官方名稱為 National Institutes of Health（NIH）。",
+     "p": 1
+    },
+    {
+     "e": "The agency says to avoid alcohol completely if you are:",
+     "z": "該機構表示，如果你屬於下列情況，就應完全避免酒精：",
+     "n": "avoid＝避免；completely＝完全；if you are 後面接下面五個項目。"
+    },
+    {
+     "e": "Taking medications that interact with alcohol",
+     "z": "正在服用會與酒精產生交互作用的藥物",
+     "n": "interact with＝與…交互作用；medication＝藥物。",
+     "p": 1
+    },
+    {
+     "e": "Having a medical condition that can be made worse by drinking",
+     "z": "有可能因飲酒而惡化的疾病",
+     "n": "a medical condition＝健康狀況、疾病；can be made worse＝可能被弄得更糟（被動）。",
+     "p": 1
+    },
+    {
+     "e": "Under the age of 21, the minimum legal drinking age in the U.S.",
+     "z": "未滿 21 歲（美國的最低合法飲酒年齡）",
+     "n": "under the age of 21＝未滿 21 歲（不含 21）；the minimum legal drinking age 是同位語。",
+     "p": 1
+    },
+    {
+     "e": "Recovering from alcohol use disorder or unable to control the amount you drink",
+     "z": "正在從酒精使用障礙中康復，或無法控制自己飲酒量",
+     "n": "recover from＝從…康復；alcohol use disorder＝酒精使用障礙（酒癮）；unable to V＝無法…。",
+     "p": 1
+    },
+    {
+     "e": "Pregnant or might become pregnant",
+     "z": "已懷孕或可能懷孕",
+     "n": "might become pregnant＝可能會懷孕。",
+     "p": 1
+    },
+    {
+     "e": "And that’s the Health & Lifestyle report.",
+     "z": "這就是《健康與生活》報導。",
+     "n": "節目結尾慣用語。",
+     "p": 1
+    },
+    {
+     "e": "I’m Anna Matteo.",
+     "z": "我是 Anna Matteo。",
+     "n": ""
+    },
+    {
+     "e": "Carla K. Johnson reported this story for The Associated Press.",
+     "z": "Carla K. Johnson 為美聯社報導了這則新聞。",
+     "n": "report on/for＝為…報導。",
+     "p": 1
+    },
+    {
+     "e": "Anna Matteo adapted the report for Learning English.",
+     "z": "Anna Matteo 為英語學習節目改寫了這篇報導。",
+     "n": "adapt A for B＝為 B 改寫 A。"
+    }
+   ],
+   "q": [
+    {
+     "q": "What is the main idea of the article?",
+     "qz": "這篇文章的主旨是什麼？",
+     "o": [
+      "Drinking a moderate amount of alcohol every day is the best way to protect the heart.",
+      "Governments around the world have banned alcohol in social gatherings.",
+      "The idea that alcohol is good for the heart came from flawed studies, and the best-supported advice is that drinking less is better for health.",
+      "Dry January and Sober October have proven that giving up alcohol cures anxiety."
+     ],
+     "oz": [
+      "每天適量飲酒是保護心臟的最佳方法。",
+      "世界各國政府已經禁止在社交聚會中飲酒。",
+      "「酒精對心臟有益」的想法來自有缺陷的研究，證據最支持的建議是：少喝對健康比較好。",
+      "「乾一月」和「清醒十月」已證明戒酒可以治好焦慮。"
+     ],
+     "a": 2,
+     "w": "第 4 句：新研究可能終結「喝酒有益心臟」的想法；第 23 句起說明舊研究有缺陷；結尾第 51 句 Naimi 說：證據最支持的訊息是「少喝比較好」。",
+     "v": "flawed＝有缺陷的；guideline＝指引；less is better＝越少越好。",
+     "x": "A 與全文結論相反；B 文中只說有些國家降低建議量或要求警語，沒有禁止；D 文中 Tessa 只是說她戒酒後睡得更好、更有精神，沒有「證明」或「治好」。主旨題的選項若有「proven / cures / banned」這類很絕對的字，通常是陷阱。"
+    },
+    {
+     "q": "According to Dr. Naimi, why did earlier studies make moderate drinking seem good for the heart?",
+     "qz": "根據 Naimi 醫師，為什麼早期研究讓適量飲酒看起來對心臟有益？",
+     "o": [
+      "People who reported average drinking tended to have higher income, more education and better health care, and the benefits mostly disappeared after adjusting for those things.",
+      "The studies followed young drinkers for many years and compared them with non-drinkers.",
+      "The studies proved that acetaldehyde protects heart cells from damage.",
+      "The studies found that people with a certain gene variant drank much more alcohol."
+     ],
+     "oz": [
+      "自稱飲酒量中等的人，往往收入較高、教育程度較高、醫療照護也較好，把這些因素校正之後，好處大多就消失了。",
+      "這些研究追蹤年輕飲酒者多年，並與不喝酒的人比較。",
+      "這些研究證明乙醛可以保護心臟細胞免於受損。",
+      "這些研究發現帶有某種基因變異的人喝酒多得多。"
+     ],
+     "a": 0,
+     "w": "第 27–28 句：飲酒量中等的人通常收入、教育、醫療都較好；把這些因素校正之後，好處往往消失。另外，第 24–26 句說這些研究只在單一時間點測量、也沒有比較喝酒與不喝酒的人，所以無法證明因果關係。",
+     "v": "adjust for＝校正（排除）…的影響；cause and effect＝因果關係；tend to＝往往。",
+     "x": "B 與文中相反（多數研究沒納入年輕人，也沒比較不喝酒者）；C 乙醛會傷害細胞（第 43 句），不是保護；D 基因變異研究是「另一類」研究，而且帶有這種基因的人是喝得很少。"
+    },
+    {
+     "q": "In the sentence “She liked the results — better sleep, more energy — and has stuck with it,” the phrase “stuck with it” is closest in meaning to:",
+     "qz": "在「She liked the results — better sleep, more energy — and has stuck with it」這句中，stuck with it 的意思最接近：",
+     "o": [
+      "stopped doing it",
+      "forgotten about it",
+      "been forced to do it",
+      "continued doing it"
+     ],
+     "oz": [
+      "停止做這件事",
+      "忘記了這件事",
+      "被迫去做這件事",
+      "持續做這件事"
+     ],
+     "a": 3,
+     "w": "第 21 句：她喜歡這些結果（睡得更好、更有精神），所以「一直（has stuck with it）」不喝酒；現在完成式 has stuck 表示持續到現在。",
+     "v": "stick with＝堅持、持續；has stuck 是 stick 的現在完成式（不規則變化 stick–stuck–stuck）。",
+     "x": "A 與 liked the results 的語氣相反；B 與 has stuck 無關；C 文中沒有說被強迫，而且她是自己決定參加 Dry January。字義題要把選項代回句子，看語氣是否通順。"
+    },
+    {
+     "q": "According to the U.S. government’s guidelines described by Dr. Naimi, how many drinks per day should men and women limit themselves to?",
+     "qz": "根據 Naimi 醫師所說的美國政府指引，男性與女性每天分別應限制在幾杯？",
+     "o": [
+      "Men: one drink or fewer; women: one drink or fewer",
+      "Men: two drinks or fewer; women: one drink or fewer",
+      "Men: three drinks or fewer; women: two drinks or fewer",
+      "There is no limit for either men or women"
+     ],
+     "oz": [
+      "男性：一杯或更少；女性：一杯或更少",
+      "男性：兩杯或更少；女性：一杯或更少",
+      "男性：三杯或更少；女性：兩杯或更少",
+      "男性和女性都沒有限制"
+     ],
+     "a": 1,
+     "w": "第 46 句：建議男性每天兩杯或更少、女性每天一杯或更少。第 49–50 句說，委員會想把男性降到一杯，但這項建議在 2020 年聯邦指引公布時被否決了。",
+     "v": "limit oneself to＝把自己限制在…；advise A to V＝建議 A 做…；reject＝否決。",
+     "x": "A 是委員會「想要」的建議（男性一杯），但被否決，不是現行指引；C 的數字文中沒有；D 與第 46 句相反。這是典型的「被否決的提議」陷阱：要分清楚是「現行規定」還是「曾經提議」。"
+    },
+    {
+     "q": "Which of the following is NOT listed in the article as a reason to avoid alcohol completely?",
+     "qz": "下列哪一項「不是」文章中列出需要完全避免酒精的情況？",
+     "o": [
+      "Taking medications that interact with alcohol",
+      "Being pregnant or possibly pregnant",
+      "Being under the age of 21 in the U.S.",
+      "Being over the age of 65"
+     ],
+     "oz": [
+      "正在服用會與酒精交互作用的藥物",
+      "已懷孕或可能懷孕",
+      "在美國未滿 21 歲",
+      "年齡超過 65 歲"
+     ],
+     "a": 3,
+     "w": "第 54–58 句列出五種情況：服用會與酒精交互作用的藥物、有會因飲酒惡化的疾病、未滿 21 歲、正在戒酒康復或無法控制飲酒量、懷孕或可能懷孕。沒有「超過 65 歲」。",
+     "v": "interact with＝與…交互作用；pregnant＝懷孕的；NOT＝找文中沒有的選項。",
+     "x": "A（第 54 句）、B（第 58 句）、C（第 56 句）都能在清單中找到原句；D 的年齡限制只有「未滿 21 歲」。題目有 NOT 時，要逐項回到清單核對。"
+    }
+   ],
+   "v": [
+    {
+     "w": "consume",
+     "p": "v.",
+     "z": "飲用、攝取",
+     "x": "Alcohol is often consumed in social gatherings."
+    },
+    {
+     "w": "gathering",
+     "p": "n.",
+     "z": "聚會",
+     "x": "social gatherings"
+    },
+    {
+     "w": "guideline",
+     "p": "n.",
+     "z": "指引、準則",
+     "x": "Guidelines for drinking alcohol differ greatly from country to country."
+    },
+    {
+     "w": "differ",
+     "p": "v.",
+     "z": "不同、有差異",
+     "x": "differ greatly from country to country"
+    },
+    {
+     "w": "cardiovascular",
+     "p": "adj.",
+     "z": "心血管的",
+     "x": "cardiovascular diseases"
+    },
+    {
+     "w": "sober",
+     "p": "adj.",
+     "z": "清醒的、沒喝酒的",
+     "x": "a sober person is not affected by alcohol"
+    },
+    {
+     "w": "anxiety",
+     "p": "n.",
+     "z": "焦慮",
+     "x": "alcohol increased her anxiety"
+    },
+    {
+     "w": "stick with",
+     "p": "phr. v.",
+     "z": "堅持",
+     "x": "has stuck with it"
+    },
+    {
+     "w": "flawed",
+     "p": "adj.",
+     "z": "有缺陷的",
+     "x": "Flawed studies on alcohol"
+    },
+    {
+     "w": "cause and effect",
+     "p": "n.",
+     "z": "因果關係",
+     "x": "these studies could not prove cause and effect"
+    },
+    {
+     "w": "adjust for",
+     "p": "phr. v.",
+     "z": "校正（…的影響）",
+     "x": "when you adjust for those things"
+    },
+    {
+     "w": "moderate",
+     "p": "adj.",
+     "z": "適度的",
+     "x": "moderate drinkers"
+    },
+    {
+     "w": "gene variant",
+     "p": "n.",
+     "z": "基因變異",
+     "x": "a certain gene variant"
+    },
+    {
+     "w": "acetaldehyde",
+     "p": "n.",
+     "z": "乙醛",
+     "x": "Alcohol breaks down into acetaldehyde."
+    },
+    {
+     "w": "equivalent",
+     "p": "n.",
+     "z": "相當的量、等值物",
+     "x": "One drink is the equivalent of about one can of beer."
+    },
+    {
+     "w": "committee",
+     "p": "n.",
+     "z": "委員會",
+     "x": "an advisory committee"
+    },
+    {
+     "w": "reject",
+     "p": "v.",
+     "z": "否決、拒絕",
+     "x": "that advice was rejected"
+    },
+    {
+     "w": "interact with",
+     "p": "phr. v.",
+     "z": "與…交互作用",
+     "x": "medications that interact with alcohol"
+    },
+    {
+     "w": "medication",
+     "p": "n.",
+     "z": "藥物",
+     "x": "Taking medications that interact with alcohol"
+    },
+    {
+     "w": "recover from",
+     "p": "phr. v.",
+     "z": "從…康復",
+     "x": "Recovering from alcohol use disorder"
+    }
+   ]
+  }
+ ]
+}
